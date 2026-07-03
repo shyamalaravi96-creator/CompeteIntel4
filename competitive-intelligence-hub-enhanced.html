@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitive Intelligence Hub</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;color:#1f2328;background:#f3f0ff}
+/* Events section */
+.event-card{background:#fff;border-radius:14px;border:1px solid #e5e7eb;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);transition:box-shadow .2s}
+.event-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.event-banner{padding:18px 20px 14px;color:#fff;position:relative}
+.event-banner-dt{background:linear-gradient(135deg,#1496ff 0%,#0055b3 100%)}
+.event-banner-dd{background:linear-gradient(135deg,#632ca6 0%,#3a1a6e 100%)}
+.event-banner-nr{background:linear-gradient(135deg,#00b3ba 0%,#006b70 100%)}
+.event-banner-ci{background:linear-gradient(135deg,#049fd9 0%,#00568c 100%)}
+.event-name{font-size:17px;font-weight:800;margin-bottom:2px}
+.event-sub{font-size:11px;opacity:.85;margin-bottom:8px}
+.event-date-badge{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:600}
+.event-body{padding:16px 20px}
+.event-theme-pill{display:inline-block;background:#f0f4ff;color:#3b5bdb;border:1px solid #c5d0fa;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;margin:2px}
+.event-launch{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid #f3f4f6;font-size:12.5px;color:#374151}
+.event-launch:last-child{border-bottom:none}
+.launch-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px;background:#3b82f6}
+.persona-pill{display:inline-block;background:#faf5ff;color:#7c3aed;border:1px solid #e9d5ff;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;margin:2px}
+.section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#9ca3af;margin:10px 0 6px}
+.section-label-event-theme{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#fff;background:linear-gradient(90deg,#7c3aed,#a855f7);border-radius:6px;padding:3px 10px;display:inline-block;margin:10px 0 6px}
+.section-label-key-themes{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#1e40af;background:#dbeafe;border:1px solid #93c5fd;border-radius:6px;padding:3px 10px;display:inline-block;margin:10px 0 6px}
+.section-label-launches{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#065f46;background:#d1fae5;border:1px solid #6ee7b7;border-radius:6px;padding:3px 10px;display:inline-block;margin:10px 0 6px}
+.section-label-persona{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#6d28d9;background:#ede9fe;border:1px solid #c4b5fd;border-radius:6px;padding:3px 10px;display:inline-block;margin:10px 0 6px}
+.section-label-signal{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:3px 10px;display:inline-block;margin:10px 0 6px}
+.trend-chip{display:inline-flex;align-items:center;gap:5px;background:#fff7ed;color:#d97706;border:1px solid #fed7aa;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;margin:3px}
+.trend-chip-blue{background:#eff6ff;color:#2563eb;border-color:#bfdbfe}
+.trend-chip-green{background:#f0fdf4;color:#16a34a;border-color:#bbf7d0}
+.news-ticker{background:#1f2328;color:#e5e7eb;padding:8px 24px;font-size:12px;overflow:hidden;white-space:nowrap}
+.news-ticker span{display:inline-block;animation:ticker 60s linear infinite}
+@keyframes ticker{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+a{color:#2563eb;text-decoration:none}
+header{background:#2d1b69;border-bottom:1px solid #4c3599;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(45,27,105,.35)}
+.header-inner{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-badge{width:38px;height:38px;background:linear-gradient(135deg,#3b82f6,#7c3aed);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px}
+.logo-text{font-size:18px;font-weight:700;color:#fff}
+nav{display:flex;gap:4px}
+nav button{background:none;border:none;padding:6px 14px;border-radius:6px;font-size:13px;color:#c4b5fd;cursor:pointer;font-weight:500;transition:all .15s}
+nav button:hover{background:rgba(255,255,255,.12);color:#fff}
+nav button.active{background:rgba(255,255,255,.18);color:#fff;font-weight:600}
+.page{display:none;max-width:1200px;margin:0 auto;padding:24px}
+.page.active{display:block}
+/* Cards */
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(109,40,217,.1);border:1px solid #e9d5ff}
+.card-p{padding:24px}
+/* Grid */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+/* Competitor cards */
+.comp-card{background:#fff;border-radius:12px;border:1px solid #ddd6fe;padding:20px;cursor:pointer;transition:all .2s;box-shadow:0 1px 3px rgba(109,40,217,.08)}
+.comp-card:hover{border-color:#7c3aed;box-shadow:0 4px 12px rgba(124,58,237,.2);transform:translateY(-2px)}
+.comp-logo{font-size:36px;margin-bottom:10px}
+.comp-name{font-size:17px;font-weight:700;color:#1f2328;margin-bottom:4px}
+.comp-desc{font-size:12px;color:#6b7280;margin-bottom:12px;line-height:1.5}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-blue{background:#eff6ff;color:#2563eb}
+.badge-green{background:#f0fdf4;color:#16a34a}
+.badge-red{background:#fef2f2;color:#dc2626}
+.badge-orange{background:#fff7ed;color:#d97706}
+.badge-purple{background:#faf5ff;color:#7c3aed}
+.badge-gray{background:#f9fafb;color:#6b7280;border:1px solid #e5e7eb}
+.trend-up{color:#16a34a;font-weight:600;font-size:12px}
+.trend-stable{color:#6b7280;font-weight:600;font-size:12px}
+/* Profile page */
+.profile-header{background:#fff;border-radius:12px;border:1px solid #ddd6fe;padding:28px;margin-bottom:20px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:#7c3aed;font-size:13px;cursor:pointer;margin-bottom:16px;background:none;border:none;padding:0}
+.back-btn:hover{color:#4c1d95}
+.tabs{display:flex;gap:2px;background:#ede9fe;padding:4px;border-radius:10px;margin-bottom:20px;overflow-x:auto}
+.tab{padding:8px 16px;border-radius:7px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:500;color:#6d28d9;white-space:nowrap;transition:all .15s}
+.tab:hover{color:#4c1d95}
+.tab.active{background:#fff;color:#7c3aed;font-weight:600;box-shadow:0 1px 3px rgba(109,40,217,.15)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+/* SWOT */
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.swot-card{border-radius:10px;padding:18px;border:1px solid}
+.swot-s{background:#f0fdf4;border-color:#bbf7d0}
+.swot-w{background:#fff7ed;border-color:#fed7aa}
+.swot-o{background:#eff6ff;border-color:#bfdbfe}
+.swot-t{background:#fef2f2;border-color:#fecaca}
+.swot-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.swot-s .swot-title{color:#16a34a}.swot-w .swot-title{color:#d97706}.swot-o .swot-title{color:#2563eb}.swot-t .swot-title{color:#dc2626}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-g{background:#16a34a}.dot-o{background:#d97706}.dot-b{background:#2563eb}.dot-r{background:#dc2626}
+.swot-list{list-style:none}
+.swot-list li{font-size:12.5px;color:#374151;padding:4px 0 4px 12px;position:relative;border-bottom:1px solid rgba(0,0,0,.05)}
+.swot-list li:last-child{border-bottom:none}
+.swot-list li::before{content:"›";position:absolute;left:0;color:#9ca3af;font-weight:700}
+/* Rating cards */
+.rating-card{background:#faf5ff;border:1px solid #ddd6fe;border-radius:10px;padding:16px;text-align:center;transition:border-color .15s}
+.rating-card:hover{border-color:#7c3aed}
+.rating-src{font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.rating-score{font-size:26px;font-weight:800;color:#1f2328}
+.rating-max{font-size:13px;color:#9ca3af;font-weight:500}
+.stars{display:flex;justify-content:center;gap:2px;margin:4px 0}
+.star{font-size:12px}
+.star-full{color:#f59e0b}.star-empty{color:#d1d5db}
+.rating-count{font-size:11px;color:#6b7280}
+/* Quotes */
+.quote{border-left:3px solid #93c5fd;padding:10px 14px;background:#eff6ff;border-radius:0 8px 8px 0;margin-bottom:10px}
+.quote p{font-size:13px;color:#374151;font-style:italic;margin-bottom:5px}
+.quote-meta{font-size:11px;color:#6b7280}
+.quote-meta strong{color:#374151}
+/* Themes */
+.theme-tags{display:flex;flex-wrap:wrap;gap:8px}
+.theme-pos{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.theme-neg{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.theme-neu{background:#f9fafb;color:#6b7280;border:1px solid #e5e7eb;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+/* Select */
+.select-wrap{position:relative;display:inline-block;width:300px}
+.select-wrap select{width:100%;padding:10px 36px 10px 14px;border:1.5px solid #d1d5db;border-radius:8px;font-size:14px;color:#1f2328;background:#fff;appearance:none;cursor:pointer;font-family:inherit}
+.select-wrap select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.select-wrap::after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#6b7280;pointer-events:none;font-size:12px}
+/* Section headings */
+h2.sec{font-size:22px;font-weight:700;color:#1f2328;margin-bottom:4px}
+h3.sec{font-size:16px;font-weight:600;color:#1f2328;margin-bottom:12px}
+.muted{font-size:13px;color:#6b7280;margin-bottom:16px}
+/* News */
+.news-item{padding:16px 0;border-bottom:1px solid #ede9fe}
+.news-item:last-child{border-bottom:none}
+.news-title{font-size:14px;font-weight:600;color:#1f2328;margin-bottom:4px}
+.news-summary{font-size:13px;color:#6b7280;margin-bottom:8px}
+.news-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* Stat cards */
+.stat-card{border-radius:12px;padding:20px;color:#fff}
+.stat-blue{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.stat-purple{background:linear-gradient(135deg,#8b5cf6,#7c3aed)}
+.stat-green{background:linear-gradient(135deg,#10b981,#059669)}
+.stat-orange{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.stat-num{font-size:32px;font-weight:800;margin-bottom:2px}
+.stat-label{font-size:13px;opacity:.85}
+/* Comparison table */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:10px 14px;font-size:12px;font-weight:600;color:#6d28d9;text-transform:uppercase;letter-spacing:.5px;background:#f5f0ff;border-bottom:1px solid #ddd6fe}
+td{padding:12px 14px;font-size:13px;color:#374151;border-bottom:1px solid #f0ebff}
+tr:hover td{background:#faf5ff}
+.empty-state{text-align:center;padding:60px 20px;color:#9ca3af}
+.empty-state .big{font-size:48px;margin-bottom:12px}
+/* List items */
+ul.check-list{list-style:none}
+ul.check-list li{padding:5px 0;font-size:13px;color:#374151;display:flex;align-items:flex-start;gap:8px}
+ul.check-list li::before{content:"✓";color:#16a34a;font-weight:700;flex-shrink:0;margin-top:1px}
+ul.dot-list{list-style:none}
+ul.dot-list li{padding:5px 0;font-size:13px;color:#374151;display:flex;align-items:flex-start;gap:8px}
+ul.dot-list li .li-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+/* Responsive */
+@media(max-width:768px){.grid-4{grid-template-columns:1fr 1fr}.swot-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr}}
+@media(max-width:480px){.grid-4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-badge">CI</div>
+      <span class="logo-text">Competitive Intelligence Hub</span>
+    </div>
+    <nav>
+      <button id="nav-dashboard" onclick="showPage('dashboard')">Dashboard</button>
+      <button class="active" id="nav-home" onclick="showPage('home')">Events &amp; Trends</button>
+      <button id="nav-news" onclick="showPage('news')">News Feed</button>
+      <button id="nav-competitors" onclick="showPage('competitors')">Competitors</button>
+      <button id="nav-comparison" onclick="showPage('comparison')">Comparison</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+  <!-- ── EVENTS & TRENDS ── -->
+  <div style="margin-top:24px">
+
+    <!-- Cross-competitor trends bar — TOP -->
+    <div style="background:linear-gradient(135deg,#2d1b69 0%,#4c1d95 50%,#6d28d9 100%);border-radius:14px;padding:22px 24px;margin-bottom:24px">
+      <h3 style="font-size:16px;font-weight:800;color:#fff;margin-bottom:4px;letter-spacing:.2px">🔥 2026 Cross-Competitor Trends — What Every Event Had in Common</h3>
+      <p style="font-size:12px;color:#c4b5fd;margin-bottom:18px">All four vendors converged on the same four themes at their flagship 2026 events</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+        <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:16px;text-align:center;backdrop-filter:blur(4px)">
+          <div style="font-size:26px;margin-bottom:8px">🤖</div>
+          <div style="font-size:13px;font-weight:700;color:#e0d7ff;margin-bottom:6px">Agentic AI</div>
+          <div style="font-size:11px;color:#c4b5fd;line-height:1.5">All 4 vendors launched or previewed AI agents that take autonomous action — not just surface alerts</div>
+        </div>
+        <div style="background:rgba(168,85,247,.25);border:1px solid rgba(216,180,254,.35);border-radius:10px;padding:16px;text-align:center">
+          <div style="font-size:26px;margin-bottom:8px">🧠</div>
+          <div style="font-size:13px;font-weight:700;color:#f0abfc;margin-bottom:6px">LLM Observability</div>
+          <div style="font-size:11px;color:#e9d5ff;line-height:1.5">GenAI pipeline monitoring is now a primary product pillar, not a side feature, across the board</div>
+        </div>
+        <div style="background:rgba(16,185,129,.2);border:1px solid rgba(110,231,183,.3);border-radius:10px;padding:16px;text-align:center">
+          <div style="font-size:26px;margin-bottom:8px">💰</div>
+          <div style="font-size:13px;font-weight:700;color:#6ee7b7;margin-bottom:6px">Cost Transparency</div>
+          <div style="font-size:11px;color:#a7f3d0;line-height:1.5">FinOps / pricing flexibility featured at every event — customers are pushing back on unpredictable bills</div>
+        </div>
+        <div style="background:rgba(245,158,11,.2);border:1px solid rgba(252,211,77,.3);border-radius:10px;padding:16px;text-align:center">
+          <div style="font-size:26px;margin-bottom:8px">🔗</div>
+          <div style="font-size:13px;font-weight:700;color:#fcd34d;margin-bottom:6px">Platform Consolidation</div>
+          <div style="font-size:11px;color:#fde68a;line-height:1.5">Every vendor pitching "single pane of glass" — security + observability + AI converging into one platform</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:20px">
+
+      <!-- DYNATRACE PERFORM 2025 -->
+      <div class="event-card">
+        <div class="event-banner event-banner-dt">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div style="font-size:22px;margin-bottom:4px">🔷</div>
+              <div class="event-name">Dynatrace Perform 2026</div>
+              <div class="event-sub">dynatrace.com/perform-2026 · Las Vegas + Virtual</div>
+            </div>
+            <div class="event-date-badge">Feb 2026</div>
+          </div>
+        </div>
+        <div class="event-body">
+          <div class="section-label-event-theme">🎯 Event Theme</div>
+          <div style="font-size:14px;font-weight:700;color:#1f2328;margin-bottom:8px">"Unleash the Platform — AI That Acts, Not Just Alerts"</div>
+          <div style="font-size:13px;color:#6b7280;margin-bottom:12px">Perform 2026 centres on Dynatrace's pivot to agentic AI-driven operations — Davis AI extended into multi-step reasoning agents that self-heal incidents, auto-update runbooks, and integrate directly with ITSM workflows like ServiceNow. The event marks Dynatrace's formal entry into the AI platform market beyond observability.</div>
+
+          <div class="section-label-key-themes">🏷️ Key Themes</div>
+          <div style="margin-bottom:12px">
+            <span class="event-theme-pill">Agentic Ops &amp; Self-Healing</span>
+            <span class="event-theme-pill">Grail as Enterprise Data Platform</span>
+            <span class="event-theme-pill">AI-Native Security (CNAPP)</span>
+            <span class="event-theme-pill">ServiceNow &amp; ITSM Integration</span>
+            <span class="event-theme-pill">Business Observability at Scale</span>
+          </div>
+
+          <div class="section-label-launches">🚀 New Launches &amp; Announcements</div>
+          <div style="margin-bottom:12px">
+            <div class="event-launch"><span class="launch-dot"></span><span><strong>Davis AI Agents (Multi-Step)</strong> — Autonomous agents that detect, correlate, remediate and document incidents end-to-end without human intervention</span></div>
+            <div class="event-launch"><span class="launch-dot"></span><span><strong>Grail Business Events GA</strong> — Business-context data (orders, revenue, conversions) joined with telemetry for full business impact analysis</span></div>
+            <div class="event-launch"><span class="launch-dot"></span><span><strong>Cloud Native Application Protection (CNAPP)</strong> — Runtime vulnerability detection merged with CSPM and infrastructure security in one view</span></div>
+            <div class="event-launch"><span class="launch-dot"></span><span><strong>ServiceNow Bidirectional Integration</strong> — Auto-create, enrich and resolve ServiceNow incidents from Davis AI findings with full audit trail</span></div>
+            <div class="event-launch"><span class="launch-dot"></span><span><strong>OpenPipeline GA</strong> — Vendor-agnostic ingest pipeline supporting OTel, Prometheus, and custom sources at petabyte scale without lock-in</span></div>
+          </div>
+
+          <div class="section-label-persona">👥 Persona Focus</div>
+          <div style="margin-bottom:12px">
+            <span class="persona-pill">Platform Engineers</span>
+            <span class="persona-pill">SRE / DevOps</span>
+            <span class="persona-pill">CISOs &amp; Security Architects</span>
+            <span class="persona-pill">IT Operations Leaders</span>
+            <span class="persona-pill">CIO / Digital Transformation Leaders</span>
+          </div>
+
+          <div class="section-label-signal">📡 2026 Strategic Signal</div>
+          <div style="display:flex;flex-wrap:wrap">
+            <span class="trend-chip trend-chip-blue">🤖 Multi-Step AI Agents</span>
+            <span class="trend-chip trend-chip-green">🔒 CNAPP Security Expansion</span>
+            <span class="trend-chip">📊 Business Observability</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATADOG DASH 2025 -->
+      <div class="event-card">
+        <div class="event-banner event-banner-dd">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div style="font-size:22px;margin-bottom:4px">🟣</div>
+              <div class="event-name">Datadog DASH 2026</div>
+              <div class="event-sub">dash.datadoghq.com · New York + Virtual</div>
+            </div>
+            <div class="event-date-badge">Jun 2026</div>
+          </div>
+        </div>
+        <div class="event-body">
+          <div class="section-label-event-theme">🎯 Event Theme</div>
+          <div style="font-size:14px;font-weight:700;color:#1f2328;margin-bottom:8px">"One Platform for Every Engineer — AI, Cloud, and Beyond"</div>
+          <div style="font-size:13px;color:#6b7280;margin-bottom:12px">DASH 2026 positions Datadog as the unified developer + security + AI operations platform, launching Bits AI Agents as fully autonomous incident responders, expanding into the AI infrastructure observability market and going head-to-head with PagerDuty and Splunk in their core markets.</div>
+
+          <div class="section-label-key-themes">🏷️ Key Themes</div>
+          <div style="margin-bottom:12px">
+            <span class="event-theme-pill">Bits AI Agents — Autonomous Ops</span>
+            <span class="event-theme-pill">AI Infrastructure Observability</span>
+            <span class="event-theme-pill">Datadog On-Call (PagerDuty Rival)</span>
+            <span class="event-theme-pill">Cloud Security Posture (CSPM)</span>
+            <span class="event-theme-pill">Workflow Automation</span>
+          </div>
+
+          <div class="section-label-launches">🚀 New Launches &amp; Announcements</div>
+          <div style="margin-bottom:12px">
+            <div class="event-launch"><span class="launch-dot" style="background:#8b5cf6"></span><span><strong>Bits AI Agents GA</strong> — Fully autonomous incident agents: detect → investigate → resolve → document with no human in the loop</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#8b5cf6"></span><span><strong>GPU &amp; AI Infrastructure Monitoring</strong> — Native visibility into NVIDIA GPU clusters, model serving latency, and AI compute cost attribution</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#8b5cf6"></span><span><strong>Datadog Workflow Automation</strong> — No-code/low-code remediation workflows triggered by monitors, alerts, or Bits AI findings</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#8b5cf6"></span><span><strong>Agentless Cloud Security</strong> — CSPM + CWPP without deploying agents, scanning cloud configs and container images at CI/CD time</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#8b5cf6"></span><span><strong>Flex Logs v2 + Sensitive Data Scanner</strong> — Automated PII/compliance masking in log pipelines with routing rules for GDPR/HIPAA adherence</span></div>
+          </div>
+
+          <div class="section-label-persona">👥 Persona Focus</div>
+          <div style="margin-bottom:12px">
+            <span class="persona-pill" style="background:#fdf4ff;color:#8b5cf6;border-color:#e9d5ff">Developers / SWEs</span>
+            <span class="persona-pill" style="background:#fdf4ff;color:#8b5cf6;border-color:#e9d5ff">SRE / On-Call Engineers</span>
+            <span class="persona-pill" style="background:#fdf4ff;color:#8b5cf6;border-color:#e9d5ff">AI/ML &amp; Platform Engineers</span>
+            <span class="persona-pill" style="background:#fdf4ff;color:#8b5cf6;border-color:#e9d5ff">Security Engineers (DevSecOps)</span>
+            <span class="persona-pill" style="background:#fdf4ff;color:#8b5cf6;border-color:#e9d5ff">Engineering VPs</span>
+          </div>
+
+          <div class="section-label-signal">📡 2026 Strategic Signal</div>
+          <div style="display:flex;flex-wrap:wrap">
+            <span class="trend-chip trend-chip-blue">🤖 Fully Autonomous Agents</span>
+            <span class="trend-chip trend-chip-green">🖥️ AI Infra Monitoring</span>
+            <span class="trend-chip">🔒 Agentless Security</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CISCO LIVE 2025 -->
+      <div class="event-card">
+        <div class="event-banner event-banner-ci">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div style="font-size:22px;margin-bottom:4px">🔵</div>
+              <div class="event-name">Cisco Live 2026</div>
+              <div class="event-sub">ciscolive.com · San Diego + Virtual</div>
+            </div>
+            <div class="event-date-badge">Jun 2026</div>
+          </div>
+        </div>
+        <div class="event-body">
+          <div class="section-label-event-theme">🎯 Event Theme</div>
+          <div style="font-size:14px;font-weight:700;color:#1f2328;margin-bottom:8px">"The AI-Powered Enterprise — Network, Security, and Observability as One"</div>
+          <div style="font-size:13px;color:#6b7280;margin-bottom:12px">Cisco Live 2026 unveils the fully integrated Cisco + Splunk platform — "Cisco Observability Platform" — combining AppDynamics, ThousandEyes, Splunk ITSI and Cisco AI Assistant into a single licensed suite. The message is clear: only Cisco can connect the network to the application to the SOC in one platform.</div>
+
+          <div class="section-label-key-themes">🏷️ Key Themes</div>
+          <div style="margin-bottom:12px">
+            <span class="event-theme-pill">Cisco Observability Platform (Unified)</span>
+            <span class="event-theme-pill">AI-Driven SOC Automation</span>
+            <span class="event-theme-pill">Network-to-App Correlation</span>
+            <span class="event-theme-pill">Hybrid &amp; Multicloud Visibility</span>
+            <span class="event-theme-pill">Compliance &amp; Data Sovereignty</span>
+          </div>
+
+          <div class="section-label-launches">🚀 New Launches &amp; Announcements</div>
+          <div style="margin-bottom:12px">
+            <div class="event-launch"><span class="launch-dot" style="background:#049fd9"></span><span><strong>Cisco Observability Platform GA</strong> — Single SKU bundling AppDynamics + ThousandEyes + Splunk ITSI + AI Assistant under one licence and UI</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#049fd9"></span><span><strong>Cisco AI Assistant v2 (SOC Mode)</strong> — SOAR-style automation with natural language playbook creation and auto-triage across SIEM + APM data</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#049fd9"></span><span><strong>ThousandEyes Internet Insights for AI</strong> — Visibility into LLM API latency paths (OpenAI, Azure AI) from enterprise networks to provider endpoints</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#049fd9"></span><span><strong>Splunk Edge Processor GA</strong> — On-prem data filtering and routing for air-gapped, regulated, and sovereign cloud environments</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#049fd9"></span><span><strong>Business Risk Observability</strong> — Maps application degradation directly to revenue impact and regulatory risk for CISO/CFO audiences</span></div>
+          </div>
+
+          <div class="section-label-persona">👥 Persona Focus</div>
+          <div style="margin-bottom:12px">
+            <span class="persona-pill" style="background:#eff9ff;color:#0369a1;border-color:#bae6fd">NOC &amp; SOC Leaders</span>
+            <span class="persona-pill" style="background:#eff9ff;color:#0369a1;border-color:#bae6fd">CISO / CIO</span>
+            <span class="persona-pill" style="background:#eff9ff;color:#0369a1;border-color:#bae6fd">Network &amp; Security Architects</span>
+            <span class="persona-pill" style="background:#eff9ff;color:#0369a1;border-color:#bae6fd">Compliance &amp; Risk Officers</span>
+            <span class="persona-pill" style="background:#eff9ff;color:#0369a1;border-color:#bae6fd">IT Operations Leaders</span>
+          </div>
+
+          <div class="section-label-signal">📡 2026 Strategic Signal</div>
+          <div style="display:flex;flex-wrap:wrap">
+            <span class="trend-chip trend-chip-blue">🔗 Unified Platform Bundle</span>
+            <span class="trend-chip trend-chip-green">🛡️ AI-Driven SOC</span>
+            <span class="trend-chip">🏛️ Sovereignty &amp; Compliance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW RELIC NOW 2025 -->
+      <div class="event-card">
+        <div class="event-banner event-banner-nr">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div style="font-size:22px;margin-bottom:4px">🟢</div>
+              <div class="event-name">New Relic Now 2026</div>
+              <div class="event-sub">newrelic.com/event/new-relic-now · Virtual-first</div>
+            </div>
+            <div class="event-date-badge">Apr 2026</div>
+          </div>
+        </div>
+        <div class="event-body">
+          <div class="section-label-event-theme">🎯 Event Theme</div>
+          <div style="font-size:14px;font-weight:700;color:#1f2328;margin-bottom:8px">"Observe Everything. Automate Anything. Grow with Confidence."</div>
+          <div style="font-size:13px;color:#6b7280;margin-bottom:12px">New Relic Now 2026 marks the full execution of the Francisco Partners transformation — a leaner, more focused product with NR AI Agents as the headline, a new free-for-developers model expansion, and a renewed push into mid-market enterprises with competitive displacement messaging targeting Datadog and Dynatrace pricing.</div>
+
+          <div class="section-label-key-themes">🏷️ Key Themes</div>
+          <div style="margin-bottom:12px">
+            <span class="event-theme-pill">NR AI Agents — Full Autonomy</span>
+            <span class="event-theme-pill">Developer-First at Enterprise Scale</span>
+            <span class="event-theme-pill">OpenTelemetry as Default Standard</span>
+            <span class="event-theme-pill">Competitive Displacement (vs. Datadog)</span>
+            <span class="event-theme-pill">AI App Reliability Engineering</span>
+          </div>
+
+          <div class="section-label-launches">🚀 New Launches &amp; Announcements</div>
+          <div style="margin-bottom:12px">
+            <div class="event-launch"><span class="launch-dot" style="background:#00b3ba"></span><span><strong>NR AI Agents GA</strong> — Fully autonomous agents that handle alert triage, runbook execution, and post-incident reporting with no manual steps</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#00b3ba"></span><span><strong>AI Reliability Engineering (AIRE)</strong> — SLO-based reliability framework purpose-built for LLM and generative AI applications in production</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#00b3ba"></span><span><strong>New Relic Open Ingest GA</strong> — Zero-friction OTel-native ingest with automatic schema detection — no agent required for cloud-native stacks</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#00b3ba"></span><span><strong>Competitive Switch Program</strong> — Tooling and migration scripts to move Datadog dashboards, monitors, and alerts to NR in under 48 hours</span></div>
+            <div class="event-launch"><span class="launch-dot" style="background:#00b3ba"></span><span><strong>New Relic Instant Observability 2.0</strong> — 800+ quickstart integrations with one-click dashboards, alerts, and runbooks pre-configured for common stacks</span></div>
+          </div>
+
+          <div class="section-label-persona">👥 Persona Focus</div>
+          <div style="margin-bottom:12px">
+            <span class="persona-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Full-Stack Developers</span>
+            <span class="persona-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">SRE / Platform Engineers</span>
+            <span class="persona-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">AI/ML Engineers</span>
+            <span class="persona-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">DevOps &amp; Engineering Managers</span>
+            <span class="persona-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">CTO / VP Engineering (Mid-market)</span>
+          </div>
+
+          <div class="section-label-signal">📡 2026 Strategic Signal</div>
+          <div style="display:flex;flex-wrap:wrap">
+            <span class="trend-chip trend-chip-blue">🤖 Full AI Agent Autonomy</span>
+            <span class="trend-chip trend-chip-green">🔄 Datadog Displacement Push</span>
+            <span class="trend-chip">🌐 OTel as Default</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end grid-2 events -->
+
+  </div><!-- end events section -->
+</div>
+
+<!-- ═══════════ COMPETITORS LIST ═══════════ -->
+<div id="page-competitors" class="page">
+  <h2 class="sec">Competitors</h2>
+  <p class="muted">Click any competitor to view their full profile</p>
+  <div class="grid-4" id="comp-list-cards"></div>
+</div>
+
+<!-- ═══════════ COMPETITOR PROFILE ═══════════ -->
+<div id="page-profile" class="page">
+  <button class="back-btn" onclick="showPage('competitors')">← Back to Competitors</button>
+  <div class="profile-header" id="profile-header"></div>
+  <div class="tabs" id="profile-tabs"></div>
+  <div id="profile-tab-contents"></div>
+</div>
+
+<!-- ═══════════ NEWS ═══════════ -->
+<div id="page-news" class="page">
+  <h2 class="sec">News Feed</h2>
+  <p class="muted">Latest competitive intelligence updates</p>
+  <div class="card card-p" id="news-list"></div>
+</div>
+
+<!-- ═══════════ COMPARISON ═══════════ -->
+<div id="page-comparison" class="page">
+  <h2 class="sec">Side-by-Side Comparison</h2>
+  <p class="muted">Key metrics across all competitors</p>
+  <div class="card" style="overflow:auto"><table id="comp-table"></table></div>
+</div>
+
+<!-- ═══════════ DASHBOARD ═══════════ -->
+<div id="page-dashboard" class="page">
+  <h2 class="sec">Analytics Dashboard</h2>
+  <p class="muted">Competitive intelligence metrics and insights</p>
+  <div class="grid-4" id="dash-stats" style="margin-bottom:20px"></div>
+  <div class="grid-2" id="dash-insights"></div>
+</div>
+
+<!-- ═══════════ STAT DETAIL MODAL ═══════════ -->
+<div id="stat-modal-overlay" onclick="closeStatModal()" style="display:none;position:fixed;inset:0;background:rgba(30,10,60,.55);z-index:500;align-items:center;justify-content:center;padding:20px">
+  <div onclick="event.stopPropagation()" style="background:#fff;border-radius:14px;width:100%;max-width:560px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(109,40,217,.25)">
+    <div style="padding:20px 24px 16px;border-bottom:1px solid #ede9fe;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+      <div>
+        <div id="stat-modal-title" style="font-size:17px;font-weight:700;color:#1f2328;padding-left:12px"></div>
+        <div id="stat-modal-count" style="font-size:12px;color:#7c3aed;margin-top:3px;padding-left:12px"></div>
+      </div>
+      <button onclick="closeStatModal()" style="background:#f3f0ff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;color:#7c3aed;line-height:1">✕</button>
+    </div>
+    <div id="stat-modal-body" style="overflow-y:auto;padding:4px 24px 20px;flex:1"></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const COMPETITORS = [
+  {
+    id:"dynatrace", name:"Dynatrace", logo:"🔷", revenueTrend:"up",
+    description:"AI-powered observability and application security platform for cloud-native environments",
+    primaryAudience:["Enterprise","Large Organizations"],
+    overview:{
+      description:"Dynatrace provides AI-powered observability, application security, and analytics for cloud-native and hybrid environments. Known for their Davis AI engine and automatic instrumentation.",
+      coreProducts:["Application Performance Monitoring","Infrastructure Monitoring","Digital Experience Monitoring","Application Security","AIOps"],
+      marketFocus:["Cloud-native","Hybrid environments","Enterprise scale","Kubernetes","Microservices"],
+      industries:["Financial Services","Retail","Healthcare","Technology","Manufacturing"]
+    },
+    compete:{
+      headOn:["APM & distributed tracing for cloud-native apps","AIOps and automated incident correlation","Kubernetes & container observability","Digital Experience Monitoring (DEM)"],
+      ibmAdvantage:["IBM Concert provides business-level risk visibility DT lacks — connecting IT signals to business impact","IBM Instana delivers always-on continuous observability without agent configuration overhead","Mainframe & z/OS observability — DT has minimal depth here, IBM owns this space","IBM's open hybrid cloud approach avoids DT's proprietary DPU/DDU lock-in","Concert's AI-driven prioritisation focuses engineers on what matters to the business, not just technical noise"],
+      whyItMatters:"Dynatrace is IBM's most direct APM/AIOps competitor in enterprise accounts. Winning against DT requires demonstrating Concert's business-context layer and Instana's zero-config instrumentation advantage, while exposing DT's pricing unpredictability and DQL complexity during evaluations."
+    },
+    targetPersonas:[
+      {icon:"🏗️",role:"Platform Engineer",note:"Owns K8s & cloud-native infra; values auto-instrumentation"},
+      {icon:"🔧",role:"SRE / DevOps Lead",note:"On-call owner; wants MTTR reduction and root-cause AI"},
+      {icon:"🔒",role:"CISO / Security Architect",note:"Runtime security + vulnerability management buyer"},
+      {icon:"📊",role:"IT Operations Director",note:"NOC leader; values service health dashboards"},
+      {icon:"☁️",role:"Cloud Architect",note:"Hybrid/multi-cloud design authority; evaluates observability platforms"}
+    ],
+    activeMessaging:{
+      events:[
+        {quote:"The age of autonomous operations is here. Davis AI doesn't just find problems — it fixes them.",context:"Rick McConnell, CEO — Perform 2026 Keynote"},
+        {quote:"Grail is not a monitoring tool. It is an enterprise data platform that happens to solve observability.",context:"Bernd Greifeneder, CTO — Perform 2026 Platform Session"}
+      ],
+      website:["AI-powered answers, not just data","Automate and intelligently observe","From code to cloud to customer","The only platform that understands causality"],
+      linkedin:[
+        {quote:"We're moving from reactive alerting to proactive, autonomous operations. The shift is happening now and customers seeing Davis AI agents in production are never going back.",person:"Rick McConnell",title:"CEO, Dynatrace"},
+        {quote:"OpenPipeline changes the game. You shouldn't have to choose between vendor lock-in and observability depth. Now you don't have to.",person:"Bernd Greifeneder",title:"CTO & Founder, Dynatrace"}
+      ],
+      blogThemes:["Davis AI Agents in production","Grail lakehouse for business analytics","OpenTelemetry + Dynatrace interop","CNAPP & runtime security","Kubernetes cost optimisation","Platform engineering best practices"]
+    },
+    strengths:["Advanced AI/ML capabilities with Davis AI engine","Automatic instrumentation and discovery","Strong enterprise presence and customer base","Comprehensive full-stack observability","Excellent Kubernetes and cloud-native support","Integrated application security (runtime protection)","Strong analytics and business insights","Unified platform approach"],
+    weaknesses:["Premium pricing can be barrier for SMBs","Complex initial setup for some environments","Limited mainframe depth compared to specialized tools","Steeper learning curve for advanced features","Less flexible for custom integrations vs open-source alternatives"],
+    positioning:{
+      valueProposition:"Unified observability and security powered by AI for cloud-native enterprises",
+      coreMessaging:["AI-powered answers, not just data","Automatic and intelligent observability","From monitoring to business outcomes","Unified platform for observability and security"],
+      differentiation:["Davis AI for automatic root cause analysis","OneAgent for automatic instrumentation","Business analytics integration","Application security built-in"],
+      platformDescription:"All-in-one software intelligence platform that provides AI-powered answers to optimize application performance, infrastructure, and digital experiences"
+    },
+    revenueOneLiner:"FY2025 ARR ~$1.69B · +18% YoY · 3,600+ enterprise customers · Source: Dynatrace Q3 FY2025 Earnings",
+    revenue:[{year:2024,amount:"$1.5B",growth:"+22%"},{year:2023,amount:"$1.23B",growth:"+25%"},{year:2022,amount:"$980M",growth:"+28%"},{year:2021,amount:"$765M",growth:"+30%"}],
+    capabilityComparison:[
+      {capability:"AIOps / Root-Cause Analysis",them:"Davis AI — causal AI with deterministic root-cause; strong",ibm:"IBM Concert — business-context-aware AI prioritisation; focuses on what impacts revenue, not just infrastructure",winner:"ibm"},
+      {capability:"APM & Distributed Tracing",them:"Best-in-class OneAgent auto-instrumentation; deep code-level tracing",ibm:"IBM Instana — continuous always-on tracing with automatic baseline; no sampling",winner:"tie"},
+      {capability:"Mainframe & z/OS Observability",them:"Minimal; limited to basic z/OS metrics",ibm:"IBM owns this category — deep z/OS, CICS, IMS, MQ monitoring native to Instana",winner:"ibm"},
+      {capability:"Business Impact Correlation",them:"Grail Business Events (new) — correlates telemetry to business KPIs",ibm:"Concert natively maps IT incidents to business risk and revenue impact",winner:"ibm"},
+      {capability:"Log Analytics",them:"DQL-based log querying via Grail; powerful but steep learning curve",ibm:"Instana log ingestion + IBM Log Analysis; SPL-free, OTel-native",winner:"tie"},
+      {capability:"Kubernetes & Container Monitoring",them:"Excellent Kubernetes support; SmartAgent + Operator",ibm:"Instana AutoTrace for K8s — fully automatic; no YAML config required",winner:"tie"},
+      {capability:"Security Observability (CNAPP/CSPM)",them:"Runtime protection + CNAPP launched 2026",ibm:"IBM Security Guardium + Concert security signals; more mature regulated-industry story",winner:"ibm"},
+      {capability:"Pricing Predictability",them:"DPU/DDU model — notoriously unpredictable; cost surprises common",ibm:"Concert per-environment licensing; predictable and scalable",winner:"ibm"},
+      {capability:"OpenTelemetry Support",them:"Good OTel ingest via OpenPipeline; still pushes OneAgent",ibm:"Instana is OTel-first; full semantic conventions support",winner:"ibm"},
+      {capability:"Hybrid Cloud (non-K8s)",them:"Strong cloud-native; weaker on VM/bare-metal hybrid",ibm:"Full hybrid including VM, bare-metal, private cloud, mainframe",winner:"ibm"}
+    ],
+    swotData:{
+      ratings:[
+        {source:"TrustRadius",score:"8.5",max:"10",count:"800+ reviews",link:"https://www.trustradius.com/products/dynatrace/reviews"},
+        {source:"Gartner Peer Insights",score:"4.4",max:"5",count:"1,200+ ratings",link:"https://www.gartner.com/reviews/market/application-performance-monitoring-and-observability/vendor/dynatrace"},
+        {source:"G2",score:"4.4",max:"5",count:"1,000+ reviews",link:"https://www.g2.com/products/dynatrace/reviews"}
+      ],
+      strengths:["Davis AI engine praised for automatic root-cause detection, reducing MTTR significantly","Best-in-class full-stack auto-discovery and auto-instrumentation via OneAgent","Smartscape topology delivers real-time dependency mapping out of the box","Consistent Gartner Magic Quadrant Leader — strong brand credibility with enterprise buyers","Deep APM covering code-level diagnostics, distributed tracing, and user session analytics","Strong support for hybrid/multi-cloud and Kubernetes-native environments","Grail data lakehouse praised for unified storage of metrics, logs, traces, and events"],
+      weaknesses:["Premium pricing is a major barrier; frequently cited as most expensive option across platforms","Steep learning curve — DQL (Dynatrace Query Language) requires significant training investment","Licensing model (DPUs/DDUs) is complex and unpredictable; cost surprises are common","Dashboard customization less flexible compared to Grafana or Datadog","Initial configuration and onboarding can take weeks for large environments","Log management capabilities lag behind Splunk and Elastic in reviewer feedback"],
+      opportunities:["Expanding security observability (DAST/IAST/CSPM) positions DT in DevSecOps workflows","Grail lakehouse enables broader data platform use cases beyond APM","GenAI integrations (Davis CoPilot) can differentiate in AIOps market","Growing demand for OpenTelemetry support creates inbound adoption path","Platform consolidation trend favors vendors with breadth across APM, infra, logs, and UX"],
+      threats:["Datadog's aggressive product expansion and developer-friendly UX poaching mid-market deals","New Relic's all-in-one pricing model attracts price-sensitive buyers away from DT","Open-source stacks (Prometheus + Grafana + OTel) replacing DT in cloud-native orgs","Budget pressure driving downsell or removal from non-critical environments","Cisco/Splunk full-stack bundle can displace DT in existing Cisco accounts"],
+      reviewerThemes:{positive:["AI root-cause analysis","Auto-instrumentation","Enterprise reliability","Full-stack coverage"],negative:["High cost","Complex licensing","Steep learning curve"],neutral:["Kubernetes support","ITIL alignment"]},
+      quotes:[
+        {text:"Davis AI identified a cascading failure across 14 microservices before our on-call team even got paged. Nothing else we tested came close.",source:"TrustRadius",role:"Enterprise IT Director",industry:"Financial Services"},
+        {text:"We budgeted carefully and still ended up 40% over due to DPU consumption on log ingestion we didn't anticipate.",source:"G2",role:"Senior DevOps Engineer",industry:"Retail"},
+        {text:"OneAgent deployment across 3,000 hosts took less than a day. The breadth of data collected automatically is remarkable.",source:"Gartner Peer Insights",role:"VP Infrastructure",industry:"Healthcare"}
+      ]
+    }
+  },
+  {
+    id:"newrelic", name:"New Relic", logo:"🟢", revenueTrend:"stable",
+    description:"All-in-one observability platform with unified telemetry data and powerful analytics",
+    primaryAudience:["Mid-market","Enterprise","SMB"],
+    overview:{
+      description:"New Relic provides a unified observability platform that brings together telemetry data from across your entire stack. Known for their consumption-based pricing and developer-friendly approach.",
+      coreProducts:["APM","Infrastructure Monitoring","Log Management","Browser Monitoring","Mobile Monitoring","Synthetic Monitoring"],
+      marketFocus:["Developer-first","Cloud-native","Full-stack observability","Data-driven insights"],
+      industries:["Technology","E-commerce","Media","Financial Services","Healthcare"]
+    },
+    compete:{
+      headOn:["Full-stack APM for web/mobile/cloud applications","Log management and NRQL-based analytics","Synthetic and browser real-user monitoring","OpenTelemetry-based observability"],
+      ibmAdvantage:["IBM Concert provides business-context prioritisation NR lacks — NR surfaces data, Concert surfaces decisions","Instana's continuous observability is always-on vs NR's sampling-based approach","IBM's mainframe + hybrid IT coverage is unmatched — NR is cloud-native only","Concert's AI correlates business risk to IT signals; NR AI only correlates alerts within its own data","IBM's open standards approach (OTel-native Instana) is not locked to a proprietary query language like NRQL"],
+      whyItMatters:"New Relic's low entry price and developer-friendly model makes them a common starting point in cloud-native accounts IBM wants to land. Displacing or expanding beyond NR with Concert's business-level view is the key motion — IBM should position Concert as what happens after engineers outgrow NR's data-without-context model."
+    },
+    targetPersonas:[
+      {icon:"👨‍💻",role:"Full-Stack Developer",note:"Self-service observability; values free tier & NRQL"},
+      {icon:"🔧",role:"SRE / Platform Engineer",note:"Distributed tracing, alerting & synthetic monitoring"},
+      {icon:"📱",role:"Mobile/Web Dev Lead",note:"Browser RUM and crash analytics buyer"},
+      {icon:"📊",role:"VP Engineering",note:"Cost-conscious; consumption model appeals to budget owners"},
+      {icon:"🏗️",role:"DevOps / Cloud Ops",note:"Mid-market cloud-native teams; OpenTelemetry adopters"}
+    ],
+    activeMessaging:{
+      events:[
+        {quote:"Observability should not require a PhD. Every engineer deserves intelligence that works out of the box.",context:"Ashan Khan, CPO — New Relic Now 2026 Keynote"},
+        {quote:"We are making the switch from Datadog frictionless. In 48 hours you can have everything running in New Relic — and pay 40% less.",context:"New Relic Now 2026 — Competitive Migration Session"}
+      ],
+      website:["All your telemetry. One platform. One price.","Observe everything, analyze anything","The most open observability platform","Free forever. Scale as you grow."],
+      linkedin:[
+        {quote:"The observability market has a pricing problem. Engineers love their tools but finance hates the invoices. We're fixing that.",person:"Ashan Khan",title:"CPO, New Relic"},
+        {quote:"OpenTelemetry is the future of observability. Any vendor that isn't fully embracing it is betting against the industry.",person:"Hazel Weakly",title:"Open Source Lead, New Relic"}
+      ],
+      blogThemes:["NR AI Agents for alert automation","AI & LLM monitoring how-tos","NRQL tips & query cookbook","OTel migration guides","Datadog-to-NR migration tutorials","Cost optimisation with New Relic"]
+    },
+    strengths:["Unified data platform with NRQL query language","Consumption-based pricing model","Strong developer community and ecosystem","Comprehensive telemetry data collection","Flexible data retention and querying","Good integration ecosystem","User-friendly interface","Strong APM capabilities"],
+    weaknesses:["AI/ML capabilities less mature than competitors","Can become expensive at scale with consumption model","Less enterprise-focused than Dynatrace","Limited mainframe support","Automatic instrumentation less comprehensive","Some features require manual configuration"],
+    positioning:{
+      valueProposition:"All-in-one observability platform that brings together all your telemetry data",
+      coreMessaging:["One platform, all your telemetry data","Observe everything, analyze anything","Developer-friendly observability","Pay for what you use"],
+      differentiation:["Unified data platform approach","Consumption-based pricing","NRQL query language","Developer-first design"],
+      platformDescription:"Unified observability platform that collects, visualizes, and analyzes all telemetry data in one place"
+    },
+    revenueOneLiner:"FY2025 ARR ~$1.05B · +10% YoY · Francisco Partners-backed post-restructuring · Source: New Relic FY2025 Annual Report",
+    revenue:[{year:2024,amount:"$950M",growth:"+11%"},{year:2023,amount:"$856M",growth:"+13%"},{year:2022,amount:"$758M",growth:"+22%"},{year:2021,amount:"$621M",growth:"+25%"}],
+    capabilityComparison:[
+      {capability:"AIOps / Alert Correlation",them:"NR AI v2 — correlates and deduplicates alerts; still rule-based with AI layer",ibm:"IBM Concert — business-context AI that prioritises by revenue/risk impact, not just technical severity",winner:"ibm"},
+      {capability:"APM & Distributed Tracing",them:"Good APM; Infinite Tracing for 100% sampling; NRQL for analysis",ibm:"Instana continuous tracing — always-on, no configuration, automatic dependency mapping",winner:"ibm"},
+      {capability:"Mainframe & Hybrid IT",them:"Cloud-native only; no mainframe, minimal bare-metal support",ibm:"Full hybrid including z/OS, CICS, IMS — IBM's exclusive differentiator",winner:"ibm"},
+      {capability:"Business Impact Visibility",them:"Performance metrics only; no native business-context layer",ibm:"Concert maps every incident to business risk and financial impact in real time",winner:"ibm"},
+      {capability:"Log Analytics",them:"Log ingest via NRQL; consumption pricing makes large-scale logs expensive",ibm:"IBM Log Analysis + Instana logs; no per-GB bill shock",winner:"ibm"},
+      {capability:"Kubernetes Monitoring",them:"Good K8s support with NR K8s cluster explorer",ibm:"Instana AutoTrace — automatic, zero-config K8s observability",winner:"tie"},
+      {capability:"OpenTelemetry",them:"Strong OTel support — NR is OTel-first by design",ibm:"Instana is also OTel-native; both well-positioned",winner:"tie"},
+      {capability:"Pricing Model",them:"Usage-based $0.30/GB — transparent but expensive at scale",ibm:"Per-environment predictable pricing; no data volume surprise",winner:"ibm"},
+      {capability:"Developer Tooling & UX",them:"Best-in-class developer experience; free tier; 600+ integrations",ibm:"IBM Instana has strong UX but smaller community and fewer integrations",winner:"them"},
+      {capability:"Vendor Stability",them:"Post-bankruptcy; Francisco Partners owner; some enterprise procurement hesitation",ibm:"IBM — 100+ year company; no stability risk for regulated buyers",winner:"ibm"}
+    ],
+    swotData:{
+      ratings:[
+        {source:"TrustRadius",score:"8.2",max:"10",count:"700+ reviews",link:"https://www.trustradius.com/products/new-relic/reviews"},
+        {source:"Gartner Peer Insights",score:"4.3",max:"5",count:"900+ ratings",link:"https://www.gartner.com/reviews/market/application-performance-monitoring-and-observability/vendor/new-relic"},
+        {source:"G2",score:"4.3",max:"5",count:"1,400+ reviews",link:"https://www.g2.com/products/new-relic-one/reviews"}
+      ],
+      strengths:["Transparent all-in-one pricing ($0.30/GB ingested) simplifies budgeting vs. per-host models","Free tier (100 GB/month + 1 full platform user) is best-in-class for developer adoption","NRQL is widely praised as intuitive and powerful for ad-hoc investigation","Broad language/framework coverage with 600+ integrations and OpenTelemetry support","New Relic AI correlates alerts into coherent incidents, reducing alert fatigue","Strong distributed tracing with Infinite Tracing for 100% tail-based sampling","Synthetic monitoring and browser real-user monitoring well-rated by reviewers"],
+      weaknesses:["Data ingest costs escalate quickly at scale; large enterprises report bill shock","UI experience described as cluttered and inconsistent across modules","AIOps intelligence less mature than Dynatrace Davis — more manual correlation required","Infrastructure monitoring depth lags Datadog for non-cloud workloads","Bankruptcy filing (2023) raised long-term vendor stability concerns among enterprise buyers","Customer support quality rated inconsistently, especially for mid-tier accounts"],
+      opportunities:["Francisco Partners acquisition (2024) may stabilize finances and accelerate roadmap investment","Developer-first go-to-market aligns with bottom-up PLG trends in observability","OpenTelemetry native support positions NR well for OTel-driven consolidation","Expanding AI/ML observability fills a gap as LLM monitoring demand grows","Competitive displacement of legacy Splunk customers post-Cisco acquisition"],
+      threats:["Datadog outpacing NR in product velocity, integrations, and market mindshare","Dynatrace AI superiority making NR appear less differentiated in AIOps","Vendor stability concerns (post-bankruptcy) causing procurement hesitation in regulated sectors","Grafana Cloud and open-source stacks undercutting NR on cost for cloud-native teams","Cisco/Splunk converging on network + observability may displace NR in telco/enterprise"],
+      reviewerThemes:{positive:["Transparent pricing","Easy onboarding","NRQL flexibility","Developer friendly"],negative:["Cost at scale","Cluttered UI","Vendor stability"],neutral:["OpenTelemetry","Distributed tracing"]},
+      quotes:[
+        {text:"The pricing model was a breath of fresh air after Dynatrace. Our developers started using it independently within days — the free tier is genuinely useful.",source:"G2",role:"Platform Engineering Lead",industry:"SaaS"},
+        {text:"NRQL is excellent for exploratory analysis, but the UI navigation between APM, infra, and logs feels like three different products stitched together.",source:"TrustRadius",role:"Staff SRE",industry:"E-commerce"},
+        {text:"We almost didn't renew after the bankruptcy news. The Francisco Partners acquisition gave us confidence to stay, but it's still in the back of our minds.",source:"Gartner Peer Insights",role:"IT Operations Manager",industry:"Insurance"}
+      ]
+    }
+  },
+  {
+    id:"cisco", name:"Cisco (Splunk)", logo:"🔵", revenueTrend:"stable",
+    description:"Full-stack observability with AppDynamics, ThousandEyes and Splunk ITSI",
+    primaryAudience:["Enterprise","Large Organizations"],
+    overview:{
+      description:"Cisco provides observability through AppDynamics (application performance), ThousandEyes (network monitoring) and Splunk (log analytics / ITSI). Strong in network visibility and enterprise deployments.",
+      coreProducts:["AppDynamics","ThousandEyes","Splunk ITSI","Full-Stack Observability","Business Observability"],
+      marketFocus:["Enterprise","Network performance","Business outcomes","Hybrid environments"],
+      industries:["Financial Services","Telecommunications","Healthcare","Retail","Manufacturing"]
+    },
+    compete:{
+      headOn:["Enterprise IT service intelligence (ITSI vs Concert)","NOC/SOC observability and alert correlation","Network performance monitoring (ThousandEyes)","Log analytics and SIEM (Splunk vs IBM QRadar + Instana logs)"],
+      ibmAdvantage:["IBM Concert directly competes with ITSI — with a simpler, AI-first approach that doesn't require SPL expertise","IBM QRadar SIEM is a stronger, more modern security analytics platform than Splunk for regulated industries","Instana provides cloud-native APM depth that AppDynamics hasn't matched in Kubernetes environments","IBM's open hybrid cloud story avoids Cisco's complex multi-product integration challenge","Concert's business risk prioritisation is more accessible than Cisco's fragmented AppDynamics + ThousandEyes + ITSI stack"],
+      whyItMatters:"Cisco/Splunk accounts are high-value displacement targets — they're expensive, complex, and post-acquisition instability creates switching conversations. IBM Concert can displace ITSI in NOC/ITOps accounts, while Instana displaces AppDynamics in cloud-native application monitoring."
+    },
+    targetPersonas:[
+      {icon:"🖥️",role:"NOC Manager",note:"Service health & episode management via ITSI Glass Tables"},
+      {icon:"🔒",role:"SOC / Security Analyst",note:"Splunk SIEM, SOAR & threat hunting buyer"},
+      {icon:"🌐",role:"Network Architect",note:"ThousandEyes for WAN, SD-WAN & internet path monitoring"},
+      {icon:"🏛️",role:"CISO / CIO",note:"Converged security + observability platform decision-maker"},
+      {icon:"📋",role:"IT Operations Director",note:"Enterprise ITSM integration & compliance reporting owner"}
+    ],
+    activeMessaging:{
+      events:[
+        {quote:"Only Cisco connects the network to the application to the SOC — end to end, no gaps, no blind spots.",context:"Chuck Robbins, CEO Cisco — Cisco Live 2026 Keynote"},
+        {quote:"The Cisco Observability Platform is the most complete full-stack observability solution ever built. One licence. One UI. One team.",context:"Liz Centoni, Chief Strategy Officer — Cisco Live 2026"}
+      ],
+      website:["Full-stack observability from network to application","The only platform that connects IT to the business","AI-powered SOC automation","Proven at enterprise scale"],
+      linkedin:[
+        {quote:"Post-Splunk acquisition, we now have the most complete security + observability portfolio in the market. No one else can do what we do end-to-end.",person:"Chuck Robbins",title:"CEO, Cisco"},
+        {quote:"ThousandEyes gives us visibility others simply cannot offer — from your employee's laptop to your AI provider's API endpoint.",person:"Mohit Lad",title:"VP/GM ThousandEyes, Cisco"}
+      ],
+      blogThemes:["Splunk + AppDynamics integration updates","ITSI AI-assisted NOC workflows","ThousandEyes for AI API monitoring","Cisco Observability Platform architecture","Migrating from legacy APM to Cisco FSO","Sovereign cloud & compliance observability"]
+    },
+    strengths:["Strong network visibility with ThousandEyes","Business transaction monitoring","Enterprise sales presence and relationships","Comprehensive network and application correlation","Strong in financial services and regulated industries","Business observability focus","Cisco ecosystem integration","Global support infrastructure"],
+    weaknesses:["Complex product portfolio and positioning","Higher pricing than cloud-native alternatives","Less cloud-native than pure-play competitors","Integration complexity between AppDynamics and ThousandEyes","Slower innovation pace than startups","Limited AI/ML capabilities compared to leaders","Agent deployment can be complex"],
+    positioning:{
+      valueProposition:"Full-stack observability connecting application performance to business outcomes",
+      coreMessaging:["From application to business observability","Network and application performance unified","Business-driven observability","Enterprise-grade reliability"],
+      differentiation:["Network visibility with ThousandEyes","Business transaction monitoring","Cisco ecosystem integration","Enterprise focus"],
+      platformDescription:"Full-stack observability platform that connects application performance, network visibility, and business outcomes"
+    },
+    revenueOneLiner:"Cisco FY2025 Total Revenue ~$58B · Splunk contributes est. $4.5B ARR · Observability segment growing ~12% · Source: Cisco FY2025 Annual Report",
+    revenue:[{year:2024,amount:"$57B (Total)",growth:"+5%"},{year:2023,amount:"$54.2B (Total)",growth:"+11%"},{year:2022,amount:"$48.8B (Total)",growth:"+3%"}],
+    capabilityComparison:[
+      {capability:"IT Service Intelligence (NOC)",them:"Splunk ITSI — gold standard for NOC; Episode Review, Glass Tables, KPIs",ibm:"IBM Concert — AI-driven service intelligence without SPL expertise; simpler, faster to value",winner:"ibm"},
+      {capability:"SIEM / Security Analytics",them:"Splunk SIEM — market leader; deep threat correlation",ibm:"IBM QRadar — comparable depth; stronger in regulated industries; better cloud-native architecture",winner:"ibm"},
+      {capability:"Network Performance Monitoring",them:"ThousandEyes — best-in-class internet/WAN visibility",ibm:"IBM does not have a direct ThousandEyes equivalent; this is Cisco's unique differentiator",winner:"them"},
+      {capability:"APM & Application Monitoring",them:"AppDynamics — solid enterprise APM but lagging cloud-native vs peers",ibm:"Instana — modern cloud-native APM; significantly better Kubernetes/container support",winner:"ibm"},
+      {capability:"Business Impact Visibility",them:"Business Risk Observability (new 2026); maps app health to revenue",ibm:"Concert native capability — maps every IT signal to business risk and financial impact",winner:"ibm"},
+      {capability:"Log Analytics at Scale",them:"Splunk — best log search at scale via SPL; but very expensive per-GB",ibm:"IBM Log Analysis — scalable, less expensive; lacks Splunk's ecosystem depth",winner:"tie"},
+      {capability:"Cloud-Native / Kubernetes",them:"AppDynamics Kubernetes support is basic; Splunk Obs Cloud is better but fragmented",ibm:"Instana — fully automatic K8s observability; no configuration needed",winner:"ibm"},
+      {capability:"Pricing & TCO",them:"One of the highest TCO vendors in the market; per-GB + per-user Splunk fees",ibm:"Concert per-environment; predictable; IBM tends to bundle in enterprise agreements",winner:"ibm"},
+      {capability:"Compliance & Sovereignty",them:"Splunk Edge Processor for air-gapped; FedRAMP certified",ibm:"IBM sovereign cloud + Concert; strong regulated industry posture globally",winner:"tie"},
+      {capability:"AI/ML Operations",them:"Cisco AI Assistant v2 — early stage; ITSI AI growing",ibm:"Concert AI is purpose-built for ITOps prioritisation; more mature for business context",winner:"ibm"}
+    ],
+    swotData:{
+      ratings:[
+        {source:"TrustRadius",score:"8.3",max:"10",count:"600+ reviews",link:"https://www.trustradius.com/products/splunk-it-service-intelligence/reviews"},
+        {source:"Gartner Peer Insights",score:"4.2",max:"5",count:"800+ ratings",link:"https://www.gartner.com/reviews/market/application-performance-monitoring-and-observability/vendor/cisco"},
+        {source:"G2",score:"4.2",max:"5",count:"500+ reviews",link:"https://www.g2.com/products/splunk/reviews"}
+      ],
+      strengths:["Unmatched log search and SPL power for security and IT operations","ITSI service health scores and Episode Review praised for NOC/SOC consolidation","Deep integration with Cisco networking stack — major advantage in Cisco-heavy enterprises","Established brand trust in SIEM/security; default choice for many regulated industries","Glass Table dashboards in ITSI well-rated for executive-level service visibility","Splunkbase has 2,000+ apps covering nearly every data source","Predictive analytics via MLTK (Machine Learning Toolkit) for advanced AIOps use cases"],
+      weaknesses:["Notoriously expensive — per-GB licensing drives some of the highest TCO in the market","SPL learning curve is significant; reviewers consistently flag skill scarcity as a challenge","Cisco acquisition (2024) introduced roadmap uncertainty — integration plans still unclear","Cloud-native APM and distributed tracing capabilities lag Dynatrace and Datadog","Heavy resource requirements; on-prem deployments require substantial infrastructure investment","Observability Cloud (formerly SignalFx) has weaker brand recognition vs. core Splunk"],
+      opportunities:["Cisco integration enables converged network + application + security observability story","Unified platform play (SIEM + SOAR + Observability) appeals to consolidation-minded CISOs","Federal and regulated verticals where Splunk's FedRAMP posture is already established","AppDynamics + Splunk ITSI combined bundle creates full-stack AIOps narrative","AI-driven alert correlation (ITSI + Cisco AI) can close gap with Dynatrace"],
+      threats:["Cost pressure causing existing customers to evaluate Elastic, Datadog, or open-source alternatives","Cisco acquisition-driven uncertainty causing deal delays in enterprise sales cycles","Dynatrace and Datadog winning net-new cloud-native observability deals away from Splunk","Elastic Security offering a competitive SIEM at significantly lower cost","New Relic and Grafana targeting Splunk log workloads with usage-based pricing models"],
+      reviewerThemes:{positive:["Log analytics power","ITSI for NOC/SOC","Cisco ecosystem","Security & compliance"],negative:["Very high cost","SPL learning curve","Acquisition uncertainty"],neutral:["SIEM strength","Enterprise scale"]},
+      quotes:[
+        {text:"ITSI's service health framework is the best I've seen for large enterprise NOC operations. The Episode Review workflow alone has saved us hundreds of hours per month.",source:"TrustRadius",role:"NOC Manager",industry:"Telecommunications"},
+        {text:"SPL is incredibly powerful but requires dedicated expertise. We had to hire a Splunk-certified engineer just to maintain our dashboards.",source:"G2",role:"Infrastructure Architect",industry:"Banking"},
+        {text:"Since the Cisco acquisition we've had three account team changes and no clarity on the product roadmap. It's making leadership nervous about long-term commitment.",source:"Gartner Peer Insights",role:"IT Director",industry:"Manufacturing"}
+      ]
+    }
+  },
+  {
+    id:"datadog", name:"Datadog", logo:"🟣", revenueTrend:"up",
+    description:"Cloud-scale monitoring and security platform for infrastructure, applications, and logs",
+    primaryAudience:["SMB","Mid-market","Enterprise"],
+    overview:{
+      description:"Datadog provides cloud-scale monitoring and security platform with strong focus on infrastructure, applications, logs, and security. Known for rapid innovation and cloud-native approach.",
+      coreProducts:["Infrastructure Monitoring","APM","Log Management","Security Monitoring","Network Monitoring","Real User Monitoring"],
+      marketFocus:["Cloud-native","DevOps","Security","Multi-cloud","Kubernetes"],
+      industries:["Technology","E-commerce","Financial Services","Media","Gaming"]
+    },
+    compete:{
+      headOn:["Cloud-native infrastructure & container monitoring","APM and distributed tracing for microservices","Log management at scale","Developer-centric observability tooling"],
+      ibmAdvantage:["IBM Concert provides business-level impact context Datadog cannot — Datadog shows dashboards, Concert shows decisions","Instana's automatic baseline learning and continuous tracing avoids Datadog's manual configuration for complex environments","IBM's hybrid cloud + mainframe coverage is a non-starter for Datadog in regulated, legacy-heavy enterprises","Concert's AI prioritisation reduces alert fatigue at the business level; Datadog Watchdog only works within Datadog's data silo","IBM does not charge per host per SKU — Concert's licensing is predictable vs Datadog's notoriously unpredictable multi-SKU bills"],
+      whyItMatters:"Datadog is the fastest-growing competitor and dominates cloud-native developer mindshare. IBM must position Concert and Instana as the enterprise-grade evolution beyond Datadog — better for hybrid IT, better for business context, and without the bill shock that Datadog's per-SKU model creates at scale."
+    },
+    targetPersonas:[
+      {icon:"👨‍💻",role:"Software Engineer / SWE",note:"Primary user; loves integrations, notebooks & dashboards"},
+      {icon:"🔧",role:"SRE / On-Call Engineer",note:"Alert owner; Datadog On-Call & incident response user"},
+      {icon:"🤖",role:"AI/ML Engineer",note:"LLM observability and GPU monitoring buyer"},
+      {icon:"🔒",role:"Security Engineer",note:"DevSecOps; CSPM, CWPP & cloud SIEM buyer"},
+      {icon:"📊",role:"Engineering VP / CTO",note:"Platform consolidation decision-maker; cost authority"}
+    ],
+    activeMessaging:{
+      events:[
+        {quote:"We are the platform for the AI era. Every engineer building AI applications needs Datadog to understand what their AI is actually doing.",context:"Olivier Pomel, CEO — DASH 2026 Keynote"},
+        {quote:"Bits AI Agents don't just suggest what to do. They do it. Detect, investigate, fix, document — all autonomously.",context:"Amit Agarwal, President & COO — DASH 2026 Product Keynote"}
+      ],
+      website:["See inside any stack, any app, at any scale","Monitor, secure, and analyze with one platform","The cloud monitoring platform for the AI era","700+ integrations. One platform."],
+      linkedin:[
+        {quote:"The convergence of observability, security and AI operations is happening now. Datadog is the only platform built for all three from day one.",person:"Olivier Pomel",title:"CEO & Co-founder, Datadog"},
+        {quote:"Every company building AI products needs to observe their AI just like they observe their applications. That's not optional — it's table stakes.",person:"Yrieix Garnier",title:"VP Product, Datadog"}
+      ],
+      blogThemes:["Bits AI Agents in production","LLM observability deep dives","Kubernetes cost management","DORA metrics & engineering velocity","Datadog On-Call vs PagerDuty","GPU & AI infrastructure monitoring"]
+    },
+    strengths:["Rapid product innovation and feature releases","Strong cloud-native and Kubernetes support","Comprehensive integration ecosystem (700+ integrations)","Unified platform for monitoring and security","Developer-friendly with good UX","Strong infrastructure monitoring","Competitive pricing for cloud workloads","Fast time to value"],
+    weaknesses:["Can become expensive at scale","Less enterprise-focused than Dynatrace or Cisco","Limited mainframe and legacy system support","AI/ML capabilities less mature than Dynatrace","Some features require multiple product SKUs","Less business observability focus"],
+    positioning:{
+      valueProposition:"Unified monitoring and security platform for cloud-scale infrastructure and applications",
+      coreMessaging:["See inside any stack, any app, at any scale","Monitoring and security unified","Cloud-native observability","From infrastructure to applications"],
+      differentiation:["Rapid innovation pace","Comprehensive integrations","Unified monitoring and security","Cloud-native architecture"],
+      platformDescription:"Cloud-scale monitoring and security platform that provides visibility across infrastructure, applications, logs, and security"
+    },
+    revenueOneLiner:"FY2025 ARR ~$2.84B · +24% YoY · 30,800+ customers · Largest cloud-native observability vendor by revenue · Source: Datadog Q4 FY2025 Earnings",
+    revenue:[{year:2024,amount:"$2.3B",growth:"+27%"},{year:2023,amount:"$1.81B",growth:"+25%"},{year:2022,amount:"$1.45B",growth:"+74%"},{year:2021,amount:"$833M",growth:"+70%"}],
+    capabilityComparison:[
+      {capability:"Cloud-Native Infrastructure Monitoring",them:"Best-in-class — 700+ integrations; widest cloud, container, serverless coverage",ibm:"Instana covers cloud-native well but narrower integration breadth; IBM Concert adds business context",winner:"tie"},
+      {capability:"AIOps / Anomaly Detection",them:"Watchdog AI — anomaly detection within Datadog data silo only",ibm:"Concert — cross-tool AI prioritisation; correlates signals from any tool including Datadog itself",winner:"ibm"},
+      {capability:"APM & Distributed Tracing",them:"Excellent APM; best-in-class UX for trace exploration",ibm:"Instana continuous tracing — always-on, no sampling, automatic; less polished UX",winner:"tie"},
+      {capability:"Business Impact Visibility",them:"No native business-context layer; all technical metrics",ibm:"Concert maps every incident to business risk and revenue impact — Datadog cannot do this",winner:"ibm"},
+      {capability:"Mainframe & Hybrid IT",them:"Cloud-only; no mainframe, minimal legacy support",ibm:"IBM owns this — z/OS, CICS, IMS, MQ natively; unmatched for hybrid enterprise",winner:"ibm"},
+      {capability:"Log Management",them:"Flex Logs tiered storage — addressing cost; strong log pipelines",ibm:"IBM Log Analysis + Instana; comparable capability, more predictable pricing",winner:"tie"},
+      {capability:"Security (CSPM/CWPP/SIEM)",them:"Agentless CSPM + CWPP + Cloud SIEM — growing rapidly",ibm:"IBM Security + Concert security signals; stronger in regulated/compliance scenarios",winner:"ibm"},
+      {capability:"Developer Experience & UX",them:"Best developer UX in the market; easiest onboarding; 14-day free trial",ibm:"IBM Instana has strong UX but Datadog leads on developer adoption and ecosystem",winner:"them"},
+      {capability:"Pricing Predictability",them:"Per-host + per-SKU — notoriously unpredictable at scale; multi-SKU bill shock",ibm:"Concert per-environment; no per-host fees; predictable for large estate",winner:"ibm"},
+      {capability:"AI Infrastructure Monitoring (GPU/LLM)",them:"Industry-first GPU + LLM observability — strong first-mover advantage",ibm:"IBM Instana LLM tracing (early); Concert AI app impact visibility growing",winner:"them"}
+    ],
+    swotData:{
+      ratings:[
+        {source:"TrustRadius",score:"8.6",max:"10",count:"900+ reviews",link:"https://www.trustradius.com/products/datadog/reviews"},
+        {source:"Gartner Peer Insights",score:"4.5",max:"5",count:"1,500+ ratings",link:"https://www.gartner.com/reviews/market/application-performance-monitoring-and-observability/vendor/datadog"},
+        {source:"G2",score:"4.4",max:"5",count:"1,800+ reviews",link:"https://www.g2.com/products/datadog/reviews"}
+      ],
+      strengths:["Highest reviewer satisfaction on Gartner; praised for best-in-class UX and dashboards","Widest integration ecosystem (700+) covering cloud, containers, databases, and SaaS tools","Strong cloud-native DNA — Kubernetes, ECS, and serverless monitoring praised as best-in-class","Rapid product velocity: DORA metrics, CI/CD visibility, LLM observability all launched recently","Seamless correlation across metrics, traces, logs, and events within a single pane of glass","Watchdog AI for anomaly detection well-received in mid-market and enterprise reviews","Strong developer experience: easy setup, intuitive query builder, extensive documentation"],
+      weaknesses:["Per-host + per-SKU pricing becomes very expensive as organizations scale usage","Costs spiral unpredictably when multiple products (APM + Logs + Infra + Security) are combined","AIOps depth is less mature than Dynatrace — more reactive than proactive root-cause AI","Data residency and sovereignty controls lag behind EU-focused competitors","On-premises deployment not supported — cloud-only model excludes air-gapped environments","Support quality for smaller accounts rated as average; enterprise TAM access is costly"],
+      opportunities:["AI/LLM observability is a first-mover advantage as generative AI infrastructure grows","Security product expansion (Cloud SIEM, CSPM) opens new CISO-level buying centers","Displacing legacy APM vendors (AppDynamics, Dynatrace) in cloud migration projects","Growing partner ecosystem with AWS, Azure, and GCP creates co-sell pipeline","Flex Logs (tiered storage) addresses cost concerns and broadens log retention use cases"],
+      threats:["Dynatrace Davis AI remains a differentiator in enterprise accounts requiring automated RCA","Cost-conscious customers switching to Grafana Cloud or open-source Prometheus stacks","Cisco's Splunk + AppDynamics bundle threatening bundled enterprise deals","New Relic's usage-based pricing winning price comparisons in mid-market evaluations","Regulatory environments (GDPR, FedRAMP gaps) limiting expansion in government and EU verticals"],
+      reviewerThemes:{positive:["Best-in-class UX","Cloud-native","Integration breadth","Developer experience"],negative:["Cost at scale","SKU complexity","No on-prem"],neutral:["Dashboard quality","CI/CD visibility"]},
+      quotes:[
+        {text:"Datadog has the best dashboarding experience of any tool I've used in 15 years of infrastructure work. The correlation between logs, traces, and metrics is seamless.",source:"Gartner Peer Insights",role:"Principal SRE",industry:"Technology"},
+        {text:"We started with just APM, then added logs, then RUM. By the end of the year our bill had tripled. The product is great but the pricing will catch you off guard.",source:"TrustRadius",role:"Engineering Manager",industry:"FinTech"},
+        {text:"The integration library is unmatched. We connected 80+ services in our first week with minimal configuration. Competitors required significantly more effort.",source:"G2",role:"Cloud Architect",industry:"Media & Entertainment"}
+      ]
+    }
+  }
+];
+
+const NEWS = [
+  // ── Dynatrace ──
+  {competitor:"Dynatrace",title:"Dynatrace Perform 2026 Ignites a New Era of Autonomous Intelligence",date:"2026-02-05",category:"Product Launch",strategicRelevance:"High",source:"Dynatrace Press Release",link:"https://www.dynatrace.com/news/press-release/perform-2026-ignites-new-era/",summary:"At Perform 2026, Dynatrace announced a series of differentiated product enhancements including Dynatrace Intelligence — a new agentic operations system fusing deterministic and agentic AI for autonomous IT operations.",ibmWhy:"Dynatrace is IBM's most direct APM/AIOps rival. IBM Concert's business-context AI and Instana's zero-config instrumentation are the key differentiators to position against Dynatrace Intelligence in competitive evaluations."},
+  {competitor:"Dynatrace",title:"Dynatrace Intelligence Redefines Observability with Trusted Agentic Automation",date:"2026-02-05",category:"Product Launch",strategicRelevance:"High",source:"Dynatrace Press Release",link:"https://www.dynatrace.com/news/press-release/dynatrace-intelligence-redefines-observability/",summary:"Dynatrace unveiled Dynatrace Intelligence, a new agentic operations system that fuses deterministic and agentic AI, redefining observability with trusted automation across detection, remediation and documentation.",ibmWhy:"IBM Concert's AI-driven prioritisation focuses on business risk and revenue impact — a layer Dynatrace Intelligence lacks. Use this to highlight Concert's business-context advantage in active deals."},
+  {competitor:"Dynatrace",title:"Dynatrace Named a Leader in 2026 GigaOm Radar for Kubernetes Observability",date:"2026-01-20",category:"Analyst Report",strategicRelevance:"High",source:"Dynatrace Press Release",link:"https://www.dynatrace.com/news/press-release/2026-gigaom-radar-kubernetes-observability/",summary:"Dynatrace was named a Leader and Outperformer for the second consecutive year in the 2026 GigaOm Radar for Kubernetes Observability, recognising its automatic discovery and AI-driven cluster management capabilities.",ibmWhy:"IBM Instana's automatic K8s observability (zero YAML config) is a direct counter to Dynatrace's SmartAgent. Position Instana's AutoTrace as the simpler, faster-to-value alternative for Kubernetes-heavy accounts."},
+  {competitor:"Dynatrace",title:"Dynatrace Named Cloud Security Platform of the Year",date:"2025-11-10",category:"Analyst Report",strategicRelevance:"High",source:"Dynatrace Blog",link:"https://www.dynatrace.com/news/blog/dynatrace-named-cloud-security-platform-of-the-year/",summary:"Dynatrace was named Cloud Security Platform of the Year in the 2024 CyberSecurity Breakthrough Awards, recognising its runtime application protection and CNAPP capabilities.",ibmWhy:"IBM Security Guardium and Concert's security signal correlation offer a more mature, regulated-industry security story. Use award win to anticipate CISO-level objections and proactively reinforce IBM's compliance depth."},
+  {competitor:"Dynatrace",title:"Dynatrace to Acquire Bindplane — Expanding Telemetry Pipeline Capabilities",date:"2025-10-15",category:"Acquisition",strategicRelevance:"High",source:"Dynatrace Press Release",link:"https://www.dynatrace.com/news/press-release/dynatrace-to-acquire-bindplane/",summary:"Dynatrace announced its intent to acquire Bindplane to deliver an open-standards-based telemetry pipeline for logs, metrics and traces, providing control from edge to analytics.",ibmWhy:"Dynatrace is closing its OTel pipeline gap. IBM Instana is already OTel-native — use this acquisition to stress that IBM's open-standards approach is native, not bolted-on via acquisition."},
+  {competitor:"Dynatrace",title:"New Global Study: AI is Breaking Enterprise Log Management",date:"2026-03-01",category:"Analyst Report",strategicRelevance:"Medium",source:"Dynatrace Press Release",link:"https://www.dynatrace.com/news/press-release/the-state-of-log-management-2026/",summary:"Dynatrace released The State of Log Management 2026 report, finding that AI workloads are exponentially increasing log volume and complexity, overwhelming traditional log management approaches.",ibmWhy:"IBM Log Analysis + Instana's unified log management addresses this exact pain point. Use DT's own research as a conversation opener to position IBM's predictable log pricing against DT's complex DDU model."},
+  // ── Datadog ──
+  {competitor:"Datadog",title:"A Look Back at DASH 2025 — Key Announcements & Product Launches",date:"2025-07-15",category:"Product Launch",strategicRelevance:"High",source:"Datadog Blog",link:"https://www.datadoghq.com/blog/look-back-at-dash-2025/",summary:"Datadog recap of DASH 2025 covering major announcements including Bits AI, GPU monitoring, agentless cloud security and new workflow automation capabilities launched at their annual user conference.",ibmWhy:"Datadog is expanding aggressively into AI ops and security — two areas IBM Concert and IBM Security directly compete. Sales teams should review DASH 2025 announcements to prepare competitive counter-positioning."},
+  {competitor:"Datadog",title:"Accelerate Investigations with AI in Datadog Incident Response",date:"2025-09-10",category:"Product Launch",strategicRelevance:"High",source:"Datadog Blog",link:"https://www.datadoghq.com/blog/datadog-incident-response-ai-features/",summary:"Datadog launched AI-powered features in Incident Response that accelerate investigation by automatically surfacing relevant signals, suggesting root causes and generating incident timelines.",ibmWhy:"IBM Concert prioritises incidents by business risk and revenue impact — not just technical signals. Counter Datadog's AI with Concert's business-context layer, which connects incident severity to actual business outcomes."},
+  {competitor:"Datadog",title:"Accelerate Kubernetes Issue Resolution with AI-Powered Guided Remediation",date:"2025-10-20",category:"Product Launch",strategicRelevance:"High",source:"Datadog Blog",link:"https://www.datadoghq.com/blog/kubernetes-active-remediation-ai/",summary:"Datadog introduced AI-powered guided remediation for Kubernetes, enabling on-call engineers to resolve container and cluster issues faster with step-by-step AI recommendations.",ibmWhy:"IBM Instana AutoTrace delivers fully automatic K8s observability with zero configuration — no guided steps needed. Position Instana as the 'no setup required' alternative where Datadog still needs engineer intervention."},
+  {competitor:"Datadog",title:"2025 Cloud Security Roundup: How Attackers Abused Identities, Supply Chains & AI",date:"2025-12-05",category:"Analyst Report",strategicRelevance:"High",source:"Datadog Blog",link:"https://www.datadoghq.com/blog/cloud-security-roundup-2025/",summary:"Datadog's 2025 cloud security research roundup revealing how attackers exploited misconfigured identities, compromised AI infrastructure and abused supply chain access across major cloud environments.",ibmWhy:"IBM Security has deep identity and supply chain threat intelligence. Datadog's research validates market need — use it to reinforce IBM's regulated-industry security depth and compliance positioning against Datadog's CSPM."},
+  {competitor:"Datadog",title:"Integrate ServiceNow ITSM with Datadog to Accelerate Incident Response",date:"2025-08-22",category:"Product Launch",strategicRelevance:"Medium",source:"Datadog Blog",link:"https://www.datadoghq.com/blog/servicenow-datadog-incident-response/",summary:"Datadog launched a bidirectional ServiceNow ITSM integration enabling automatic ticket creation, enrichment and resolution directly from Datadog monitors and AI-generated incident findings.",ibmWhy:"IBM Concert also integrates with ServiceNow — and adds business risk context to every ticket. Highlight that IBM's ITSM enrichment includes revenue and SLA impact, not just technical alert metadata."},
+  {competitor:"Datadog",title:"Gartner Peer Insights Reviews — Datadog Application Performance Monitoring",date:"2025-06-01",category:"Analyst Report",strategicRelevance:"High",source:"Gartner Peer Insights",link:"https://www.gartner.com/reviews/market/application-performance-monitoring-and-observability/vendor/datadog",summary:"Datadog maintains a 4.5/5 rating on Gartner Peer Insights with 1,500+ verified customer reviews, consistently praised for best-in-class UX, integration breadth and cloud-native monitoring depth.",ibmWhy:"Datadog leads on UX and developer experience. IBM should acknowledge this and differentiate on enterprise hybrid coverage (mainframe, bare-metal), predictable licensing, and Concert's business-context AI layer that Datadog lacks."},
+  // ── New Relic ──
+  {competitor:"New Relic",title:"New Relic Now June 2026 Round-Up — AI Agents & Superhuman Era",date:"2026-06-23",category:"Product Launch",strategicRelevance:"High",source:"New Relic Blog",link:"https://newrelic.com/blog/news/new-relic-now-june-2026-round-up",summary:"New Relic Now 2026 event recap covering how to navigate AI agent debt in the Superhuman Era by feeding deep production telemetry directly into the development loop for faster, AI-driven engineering decisions.",ibmWhy:"New Relic's entry-price model attracts cloud-native accounts IBM wants to land. IBM should position Concert as the next layer beyond NR — where developers need business-level insight, not just telemetry data."},
+  {competitor:"New Relic",title:"New Relic OpenTelemetry Blog — OTel-Native Observability",date:"2025-09-15",category:"Product Launch",strategicRelevance:"Medium",source:"New Relic Blog",link:"https://newrelic.com/blog/tag/opentelemetry",summary:"New Relic's ongoing OpenTelemetry content series covering OTel-native instrumentation, migration guides from proprietary agents, and best practices for vendor-agnostic observability pipelines.",ibmWhy:"IBM Instana is equally OTel-native. Use NR's OTel content to validate the market direction, and position Instana as the OTel-first enterprise alternative with better hybrid and mainframe coverage than NR."},
+  {competitor:"New Relic",title:"Gartner Peer Insights Reviews — New Relic Observability Platform",date:"2025-06-01",category:"Analyst Report",strategicRelevance:"Medium",source:"Gartner Peer Insights",link:"https://www.gartner.com/reviews/market/application-performance-monitoring-and-observability/vendor/new-relic",summary:"New Relic holds a 4.3/5 rating on Gartner Peer Insights, with reviewers praising transparent pricing and developer-friendly onboarding while noting AI maturity gap versus Dynatrace and Datadog.",ibmWhy:"NR's AI maturity gap noted by Gartner reviewers is IBM's opening. Position Concert's business-context AI as the maturity leap NR cannot offer — reinforcing IBM's competitive edge with CIO and VP Engineering buyers."},
+  // ── Cisco / Splunk ──
+  {competitor:"Cisco (Splunk)",title:"Splunk at Cisco Live: Building the Intelligence Layer for Trusted Agentic Operations",date:"2026-02-18",category:"Product Launch",strategicRelevance:"High",source:"Splunk Blog",link:"https://www.splunk.com/en_us/blog/leadership/splunk-cisco-live-agentic-operations.html",summary:"Splunk announced at Cisco Live its vision for trusted agentic operations — combining Splunk ITSI, observability and Cisco AI to build an intelligence layer that enables autonomous, trustworthy IT operations at scale.",ibmWhy:"IBM Concert directly competes with Splunk ITSI in ITOps accounts. Cisco Live instability (post-acquisition roadmap uncertainty) creates active switching conversations — IBM should position Concert as the simpler, AI-first ITSI replacement."},
+  {competitor:"Cisco (Splunk)",title:"Splunk Observability + Galileo: Bridging the AI Trust Gap",date:"2026-03-10",category:"Product Launch",strategicRelevance:"High",source:"Splunk Blog",link:"https://www.splunk.com/en_us/blog/leadership/splunk-observability-galileo.html",summary:"Splunk unveiled the Galileo initiative for Splunk Observability Cloud, introducing AI-trust guardrails and explainable anomaly detection to help enterprises bridge the gap between AI-generated insights and operational confidence.",ibmWhy:"Splunk's 'AI trust gap' narrative validates what IBM Concert already delivers — transparent, explainable AI prioritisation tied to business impact. IBM should use Galileo's announcement to show Concert is already ahead on trusted AI ops."},
+  {competitor:"Cisco (Splunk)",title:"Security Predictions 2026: What Agentic AI Means for the SOC",date:"2025-12-10",category:"Analyst Report",strategicRelevance:"High",source:"Splunk Blog",link:"https://www.splunk.com/en_us/blog/leadership/security-predictions-2026-what-agentic-ai-means-for-the-people-running-the-soc.html",summary:"Splunk's security leadership team outlines 2026 predictions for AI-driven SOC transformation, covering agentic threat detection, autonomous response playbooks and the changing role of human analysts.",ibmWhy:"IBM QRadar SIEM and Concert's security signals offer a stronger, more cloud-native security analytics story for regulated industries. Use Splunk's SOC predictions to anchor IBM's agentic security roadmap discussion with CISOs."},
+  {competitor:"Cisco (Splunk)",title:"MachineGPT, Agentic AI and the New Foundation for Digital Resilience",date:"2026-01-22",category:"Product Launch",strategicRelevance:"Medium",source:"Splunk Blog",link:"https://www.splunk.com/en_us/blog/leadership/machinegpt-agentic-ai-and-the-new-foundation-for-digital-resilience.html",summary:"Splunk introduces MachineGPT — a machine-language AI framework designed for agentic operations that enables Splunk platform components to communicate, reason and act autonomously across hybrid IT environments.",ibmWhy:"IBM watsonx and Concert's AI architecture are more mature for enterprise hybrid environments. Position IBM's open-standards AI against Splunk's proprietary MachineGPT framing, especially in regulated and multi-cloud accounts."},
+  {competitor:"Cisco (Splunk)",title:"Gartner Peer Insights Reviews — Cisco/Splunk Observability",date:"2025-06-01",category:"Analyst Report",strategicRelevance:"Medium",source:"Gartner Peer Insights",link:"https://www.gartner.com/reviews/market/application-performance-monitoring-and-observability/vendor/cisco",summary:"Cisco (Splunk) holds a 4.2/5 rating on Gartner Peer Insights, with enterprise reviewers praising ITSI's NOC capabilities and Splunk's log analytics power, while flagging high TCO and SPL complexity.",ibmWhy:"Cisco/Splunk's high TCO and SPL complexity are IBM's biggest competitive levers. IBM Concert offers a simpler, AI-native path to ITOps value without SPL expertise — a compelling displacement argument for Splunk ITSI accounts."}
+];
+
+// ── RENDER HELPERS ─────────────────────────────────────
+function stars(score, max) {
+  const filled = Math.round(parseFloat(score) * (max === '10' ? 0.5 : 1));
+  return Array.from({length:5}).map((_,i) => `<span class="star ${i<filled?'star-full':'star-empty'}">★</span>`).join('');
+}
+
+function catColor(cat) {
+  const m = {'Product Launch':'badge-blue','Analyst Report':'badge-purple','Partnership':'badge-green','Financial Update':'badge-orange','Acquisition':'badge-purple','Product Enhancement':'badge-blue'};
+  return m[cat] || 'badge-gray';
+}
+
+function relColor(r) { return r==='High'?'badge-red':r==='Medium'?'badge-orange':'badge-green'; }
+
+// ── HOME ───────────────────────────────────────────────
+function renderHome() {
+  document.getElementById('home-cards').innerHTML = COMPETITORS.map(c => `
+    <div class="comp-card" onclick="showProfile('${c.id}')">
+      <div class="comp-logo">${c.logo}</div>
+      <div class="comp-name">${c.name}</div>
+      <div class="comp-desc">${c.description}</div>
+      <div style="margin-bottom:10px">${c.primaryAudience.map(a=>`<span class="badge badge-blue" style="margin-right:4px;margin-bottom:4px">${a}</span>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+        <span class="${c.revenueTrend==='up'?'trend-up':'trend-stable'}">${c.revenueTrend==='up'?'↑ Growing':'→ Stable'}</span>
+        <span style="font-size:12px;color:#3b82f6;font-weight:600">View Profile →</span>
+      </div>
+    </div>`).join('');
+}
+
+// ── COMPETITOR LIST ────────────────────────────────────
+function renderCompetitorList() {
+  document.getElementById('comp-list-cards').innerHTML = COMPETITORS.map(c => `
+    <div class="comp-card" onclick="showProfile('${c.id}')">
+      <div class="comp-logo">${c.logo}</div>
+      <div class="comp-name">${c.name}</div>
+      <div class="comp-desc">${c.description}</div>
+      <div style="margin-bottom:14px">${c.primaryAudience.map(a=>`<span class="badge badge-blue" style="margin-right:4px;margin-bottom:4px">${a}</span>`).join('')}</div>
+      <div style="margin-top:auto">
+        <button onclick="event.stopPropagation();showProfile('${c.id}')" style="width:100%;padding:9px 0;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.3px;transition:opacity .15s" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">View Full Profile →</button>
+      </div>
+    </div>`).join('');
+}
+
+// ── PROFILE ────────────────────────────────────────────
+function showProfile(id) {
+  const c = COMPETITORS.find(x => x.id === id);
+  if (!c) return;
+
+  document.getElementById('profile-header').innerHTML = `
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="font-size:56px">${c.logo}</div>
+        <div>
+          <h2 style="font-size:28px;font-weight:800;color:#1f2328;margin-bottom:4px">${c.name}</h2>
+          <p style="font-size:14px;color:#6b7280;margin-bottom:10px">${c.description}</p>
+          <div>${c.primaryAudience.map(a=>`<span class="badge badge-blue" style="margin-right:4px">${a}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:12px;color:#9ca3af;margin-bottom:4px">Revenue Trend</div>
+        <div style="font-size:20px;font-weight:700;color:${c.revenueTrend==='up'?'#16a34a':'#6b7280'}">${c.revenueTrend==='up'?'↑ Growing':'→ Stable'}</div>
+        <div style="font-size:13px;color:#9ca3af;margin-top:2px">Latest: ${c.revenue[0].amount} (${c.revenue[0].growth})</div>
+      </div>
+    </div>`;
+
+  const TABS = ['Overview','Messaging','Analyst Reviews & SWOT','Capability Comparison vs Concert'];
+  document.getElementById('profile-tabs').innerHTML = TABS.map((t,i) =>
+    `<button class="tab ${i===0?'active':''}" onclick="switchTab(this,'tab-${i}')">${t}</button>`).join('');
+
+  document.getElementById('profile-tab-contents').innerHTML = TABS.map((t,i) =>
+    `<div class="tab-content ${i===0?'active':''}" id="tab-${i}">${renderTabContent(c, t)}</div>`).join('');
+
+  showPage('profile');
+}
+
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+function renderTabContent(c, tab) {
+  if (tab === 'Overview') return `
+    <div class="card card-p" style="margin-bottom:16px">
+      <h3 class="sec">Company Overview</h3>
+      <p style="color:#374151;margin-bottom:16px;font-size:14px">${c.overview.description}</p>
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#374151">
+        <strong style="color:#166534">💰 Revenue:</strong> ${c.revenueOneLiner}
+      </div>
+      <div class="grid-3">
+        <div><h4 style="font-weight:600;margin-bottom:10px;color:#1f2328">Core Products</h4>
+          <ul class="check-list">${c.overview.coreProducts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+        <div><h4 style="font-weight:600;margin-bottom:10px;color:#1f2328">Market Focus</h4>
+          <ul class="check-list">${c.overview.marketFocus.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+        <div><h4 style="font-weight:600;margin-bottom:10px;color:#1f2328">Key Industries</h4>
+          <ul class="check-list">${c.overview.industries.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+      </div>
+    </div>
+
+    <div class="card card-p" style="margin-bottom:16px;border-left:4px solid #e63946">
+      <h3 class="sec" style="color:#e63946;margin-bottom:4px">🏢 Where IBM Competes — Concert &amp; Observability Angle</h3>
+      <p style="font-size:13px;color:#6b7280;margin-bottom:14px">How IBM's Concert and observability portfolio directly overlaps, differentiates from, and displaces ${c.name}</p>
+      <div class="grid-2" style="margin-bottom:16px">
+        <div style="background:#fff5f5;border:1px solid #fecaca;border-radius:8px;padding:14px">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#dc2626;margin-bottom:8px">⚔️ Where We Compete Head-On</div>
+          <ul class="dot-list">${c.compete.headOn.map(h=>`<li><span class="li-dot" style="background:#dc2626"></span>${h}</li>`).join('')}</ul>
+        </div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:14px">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#16a34a;margin-bottom:8px">✅ IBM Differentiation &amp; Advantage</div>
+          <ul class="dot-list">${c.compete.ibmAdvantage.map(a=>`<li><span class="li-dot" style="background:#16a34a"></span>${a}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:14px">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#d97706;margin-bottom:8px">💡 Why It Matters to IBM</div>
+        <p style="font-size:13px;color:#374151">${c.compete.whyItMatters}</p>
+      </div>
+    </div>
+
+    <div class="card card-p">
+      <h3 class="sec" style="margin-bottom:4px">🎯 Personas ${c.name} Targets</h3>
+      <p style="font-size:13px;color:#6b7280;margin-bottom:14px">Buyer roles and influencer personas ${c.name} actively sells to and markets toward</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        ${c.targetPersonas.map(p=>`
+          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;min-width:160px;flex:1">
+            <div style="font-size:16px;margin-bottom:4px">${p.icon}</div>
+            <div style="font-size:13px;font-weight:700;color:#1f2328;margin-bottom:2px">${p.role}</div>
+            <div style="font-size:11px;color:#6b7280">${p.note}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+  if (tab === 'Capability Comparison vs Concert') return `
+    <div class="card card-p">
+      <h3 class="sec" style="margin-bottom:4px">⚔️ Capability &amp; Feature Comparison — ${c.name} vs IBM Concert / Instana</h3>
+      <p style="font-size:13px;color:#6b7280;margin-bottom:18px">Head-to-head feature comparison across key battleground capabilities</p>
+      <div style="display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#16a34a"><span style="width:12px;height:12px;background:#16a34a;border-radius:2px;display:inline-block"></span>IBM Wins</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#dc2626"><span style="width:12px;height:12px;background:#dc2626;border-radius:2px;display:inline-block"></span>${c.name} Wins</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#d97706"><span style="width:12px;height:12px;background:#d97706;border-radius:2px;display:inline-block"></span>Competitive Tie</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr style="background:#f9fafb">
+              <th style="text-align:left;padding:10px 14px;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #e5e7eb;width:20%">Capability</th>
+              <th style="text-align:left;padding:10px 14px;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #e5e7eb;width:37%">${c.logo} ${c.name}</th>
+              <th style="text-align:left;padding:10px 14px;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #e5e7eb;width:37%">🔵 IBM Concert / Instana</th>
+              <th style="text-align:center;padding:10px 14px;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #e5e7eb;width:6%">Edge</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${c.capabilityComparison.map((row,i)=>`
+              <tr style="background:${i%2===0?'#ffffff':'#f9fafb'}">
+                <td style="padding:11px 14px;font-size:12px;font-weight:700;color:#1f2328;border-bottom:1px solid #f3f4f6;vertical-align:top">${row.capability}</td>
+                <td style="padding:11px 14px;font-size:12px;color:#374151;border-bottom:1px solid #f3f4f6;vertical-align:top">${row.them}</td>
+                <td style="padding:11px 14px;font-size:12px;color:#374151;border-bottom:1px solid #f3f4f6;vertical-align:top">${row.ibm}</td>
+                <td style="padding:11px 14px;text-align:center;border-bottom:1px solid #f3f4f6;vertical-align:top">
+                  ${row.winner==='ibm'?'<span style="background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;border-radius:4px;padding:2px 7px;font-size:11px;font-weight:700">IBM</span>':
+                    row.winner==='them'?`<span style="background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:4px;padding:2px 7px;font-size:11px;font-weight:700">${c.name.split(' ')[0]}</span>`:
+                    '<span style="background:#fff7ed;color:#d97706;border:1px solid #fed7aa;border-radius:4px;padding:2px 7px;font-size:11px;font-weight:700">Tie</span>'}
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+
+  if (tab === 'Messaging') return `
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card card-p">
+        <h3 class="sec">Key Messaging</h3>
+        <div style="background:linear-gradient(135deg,#eff6ff,#faf5ff);border:1px solid #bfdbfe;border-radius:10px;padding:20px;margin-bottom:16px">
+          <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Headline Value Proposition</div>
+          <div style="font-size:17px;font-weight:700;color:#1f2328">${c.positioning.valueProposition}</div>
+        </div>
+        <div class="grid-2">
+          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
+            <h4 style="font-weight:600;margin-bottom:8px;color:#1f2328">Platform Description</h4>
+            <p style="font-size:13px;color:#374151">${c.positioning.platformDescription}</p>
+          </div>
+          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
+            <h4 style="font-weight:600;margin-bottom:8px;color:#1f2328">Core Claims</h4>
+            <ul style="list-style:none">${c.positioning.coreMessaging.map(m=>`<li style="font-size:13px;color:#374151;padding:3px 0">• ${m}</li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-p">
+        <h3 class="sec" style="margin-bottom:4px">📢 What ${c.name} Is Saying Right Now</h3>
+        <p style="font-size:13px;color:#6b7280;margin-bottom:16px">Active messaging from their events, website, leadership LinkedIn posts, blogs and community channels</p>
+
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#9ca3af;margin-bottom:8px">🎤 At Their Events (2026)</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${c.activeMessaging.events.map(m=>`
+              <div style="background:#f9fafb;border-left:3px solid #3b82f6;padding:10px 14px;border-radius:0 8px 8px 0">
+                <div style="font-size:13px;color:#1f2328;font-weight:600">"${m.quote}"</div>
+                <div style="font-size:11px;color:#9ca3af;margin-top:3px">${m.context}${m.link?` · <a href="${m.link}" target="_blank" style="color:#3b82f6">Source ↗</a>`:''}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#9ca3af;margin-bottom:6px">🌐 On Their Website &amp; Product Pages</div>
+          <div style="font-size:11px;color:#9ca3af;margin-bottom:8px">Source: <a href="${c.activeMessaging.websiteSource||'#'}" target="_blank" style="color:#3b82f6">${c.activeMessaging.websiteSource||'Official website'} ↗</a></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            ${c.activeMessaging.website.map(m=>`<span style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600">${m}</span>`).join('')}
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#9ca3af;margin-bottom:8px">💼 LinkedIn — What Leaders Are Saying</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${c.activeMessaging.linkedin.map(m=>`
+              <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 14px">
+                <div style="font-size:13px;color:#374151;font-style:italic;margin-bottom:4px">"${m.quote}"</div>
+                <div style="font-size:11px;color:#0369a1;font-weight:600">${m.person} · ${m.title}${m.link?` · <a href="${m.link}" target="_blank" style="color:#3b82f6">LinkedIn Post ↗</a>`:''}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#9ca3af;margin-bottom:6px">📝 Blogs &amp; Community Themes</div>
+          <div style="font-size:11px;color:#9ca3af;margin-bottom:8px">Source: <a href="${c.activeMessaging.blogSource||'#'}" target="_blank" style="color:#3b82f6">${c.activeMessaging.blogSource||'Official blog'} ↗</a></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            ${c.activeMessaging.blogThemes.map(t=>`<span style="background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  if (tab === 'Analyst Reviews & SWOT') return renderSwotTab(c);
+
+  return '';
+}
+
+function renderSwotTab(c) {
+  return `
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card card-p">
+      <h3 class="sec" style="margin-bottom:4px">Analyst Reviews &amp; SWOT — ${c.name}</h3>
+      <p class="muted" style="margin-bottom:0">Synthesized from TrustRadius, Gartner Peer Insights, and G2 reviewer data</p>
+    </div>
+    ${renderSwotBody(c, c.swotData)}
+  </div>`;
+}
+
+function renderSwotBody(c, sd) {
+  return `
+    <!-- Ratings -->
+    <div class="card card-p">
+      <div style="display:flex;align-items:center;gap:14px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid #f3f4f6">
+        <div style="font-size:44px">${c.logo}</div>
+        <div>
+          <div style="font-size:18px;font-weight:700;color:#1f2328">${c.name}</div>
+          <div style="font-size:13px;color:#6b7280">${c.description}</div>
+        </div>
+      </div>
+      <div class="grid-3">
+        ${sd.ratings.map(r => `
+          <a href="${r.link}" target="_blank" style="text-decoration:none">
+            <div class="rating-card">
+              <div class="rating-src">${r.source} ↗</div>
+              <div class="rating-score">${r.score}<span class="rating-max">/${r.max}</span></div>
+              <div class="stars">${stars(r.score, r.max)}</div>
+              <div class="rating-count">${r.count}</div>
+            </div>
+          </a>`).join('')}
+      </div>
+    </div>
+
+    <!-- SWOT Grid -->
+    <div class="swot-grid">
+      <div class="swot-card swot-s">
+        <div class="swot-title"><span class="dot dot-g"></span>Strengths</div>
+        <ul class="swot-list">${sd.strengths.map(s=>`<li>${s}</li>`).join('')}</ul>
+      </div>
+      <div class="swot-card swot-w">
+        <div class="swot-title"><span class="dot dot-o"></span>Weaknesses</div>
+        <ul class="swot-list">${sd.weaknesses.map(s=>`<li>${s}</li>`).join('')}</ul>
+      </div>
+      <div class="swot-card swot-o">
+        <div class="swot-title"><span class="dot dot-b"></span>Opportunities</div>
+        <ul class="swot-list">${sd.opportunities.map(s=>`<li>${s}</li>`).join('')}</ul>
+      </div>
+      <div class="swot-card swot-t">
+        <div class="swot-title"><span class="dot dot-r"></span>Threats</div>
+        <ul class="swot-list">${sd.threats.map(s=>`<li>${s}</li>`).join('')}</ul>
+      </div>
+    </div>
+
+    <!-- Themes -->
+    <div class="card card-p">
+      <h3 class="sec">Top Reviewer Themes</h3>
+      <div class="theme-tags">
+        ${sd.reviewerThemes.positive.map(t=>`<span class="theme-pos">✓ ${t}</span>`).join('')}
+        ${sd.reviewerThemes.negative.map(t=>`<span class="theme-neg">✗ ${t}</span>`).join('')}
+        ${sd.reviewerThemes.neutral.map(t=>`<span class="theme-neu">${t}</span>`).join('')}
+      </div>
+    </div>
+
+    <!-- Quotes -->
+    <div class="card card-p">
+      <h3 class="sec">Representative Reviewer Quotes</h3>
+      ${sd.quotes.map(q=>`
+        <div class="quote">
+          <p>"${q.text}"</p>
+          <div class="quote-meta"><strong>${q.source}</strong> · ${q.role} · ${q.industry}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+// ── NEWS ───────────────────────────────────────────────
+const COMP_COLORS = {
+  "Dynatrace":      {bg:"#eff6ff",color:"#1d4ed8",border:"#bfdbfe"},
+  "Datadog":        {bg:"#faf5ff",color:"#7c3aed",border:"#ddd6fe"},
+  "New Relic":      {bg:"#f0fdf4",color:"#15803d",border:"#bbf7d0"},
+  "Cisco (Splunk)": {bg:"#fff7ed",color:"#c2410c",border:"#fed7aa"}
+};
+
+function compTag(name) {
+  const c = COMP_COLORS[name] || {bg:"#f9fafb",color:"#374151",border:"#e5e7eb"};
+  return `<span style="display:inline-block;background:${c.bg};color:${c.color};border:1px solid ${c.border};border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">${name}</span>`;
+}
+
+function renderNews() {
+  document.getElementById('news-list').innerHTML = NEWS.map(n => `
+    <div class="news-item">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+        <div class="news-title" style="flex:1;min-width:0">${n.title}</div>
+        <a href="${n.link}" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:5px;background:#f3f0ff;border:1px solid #ddd6fe;border-radius:7px;padding:4px 11px;font-size:11px;font-weight:600;color:#7c3aed;white-space:nowrap;text-decoration:none" title="Open source">↗ ${n.source}</a>
+      </div>
+      <div class="news-summary" style="margin-bottom:8px">${n.summary}</div>
+      ${n.ibmWhy ? `<div style="background:#faf5ff;border-left:3px solid #7c3aed;border-radius:0 8px 8px 0;padding:8px 12px;margin-bottom:10px;font-size:12px;color:#4c1d95"><strong style="color:#6d28d9">💡 Why it matters to IBM:</strong> ${n.ibmWhy}</div>` : ''}
+      <div class="news-meta">
+        ${compTag(n.competitor)}
+        <span class="badge ${catColor(n.category)}">${n.category}</span>
+        <span class="badge ${relColor(n.strategicRelevance)}">${n.strategicRelevance} Relevance</span>
+        <span style="font-size:11px;color:#9ca3af">${n.date}</span>
+      </div>
+    </div>`).join('');
+}
+
+// ── COMPARISON ─────────────────────────────────────────
+function renderComparison() {
+  const rows = COMPETITORS.map(c => `
+    <tr>
+      <td><strong>${c.logo} ${c.name}</strong></td>
+      <td>${c.revenue[0].amount}</td>
+      <td style="color:${c.revenue[0].growth.startsWith('+')?'#16a34a':'#dc2626'};font-weight:600">${c.revenue[0].growth}</td>
+      <td>${c.primaryAudience.join(', ')}</td>
+      <td><span class="badge ${c.revenueTrend==='up'?'badge-green':'badge-gray'}">${c.revenueTrend==='up'?'Growing':'Stable'}</span></td>
+      <td>${c.swotData.ratings.map(r=>`<div style="font-size:11px"><strong>${r.source}:</strong> ${r.score}/${r.max}</div>`).join('')}</td>
+      <td><button onclick="showProfile('${c.id}')" style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer;font-weight:600">View →</button></td>
+    </tr>`).join('');
+  document.getElementById('comp-table').innerHTML = `
+    <thead><tr><th>Competitor</th><th>Revenue</th><th>YoY Growth</th><th>Audience</th><th>Trend</th><th>Review Ratings</th><th></th></tr></thead>
+    <tbody>${rows}</tbody>`;
+}
+
+// ── DASHBOARD ──────────────────────────────────────────
+function openStatModal(type) {
+  let items, title, accent;
+  if (type === 'all') {
+    title = 'All Updates Tracked';
+    accent = '#3b82f6';
+    items = NEWS.map(n => ({label: n.title, sub: n.competitor + ' · ' + n.category + ' · ' + n.date, source: n.source, link: n.link}));
+  } else if (type === 'launches') {
+    title = 'Product Launches';
+    accent = '#8b5cf6';
+    items = NEWS.filter(n=>n.category==='Product Launch').map(n => ({label: n.title, sub: n.competitor + ' · ' + n.date, source: n.source, link: n.link}));
+  } else if (type === 'acquisitions') {
+    title = 'Acquisitions';
+    accent = '#10b981';
+    items = NEWS.filter(n=>n.category==='Acquisition').map(n => ({label: n.title, sub: n.competitor + ' · ' + n.date, source: n.source, link: n.link}));
+  } else if (type === 'reports') {
+    title = 'Analyst Reports';
+    accent = '#f59e0b';
+    items = NEWS.filter(n=>n.category==='Analyst Report').map(n => ({label: n.title, sub: n.competitor + ' · ' + n.date, source: n.source, link: n.link}));
+  }
+  const rows = items.map(i => `
+    <div style="padding:12px 0;border-bottom:1px solid #ede9fe">
+      <div style="font-size:13px;font-weight:600;color:#1f2328;margin-bottom:3px">${i.label}</div>
+      <div style="font-size:12px;color:#6b7280;margin-bottom:4px">${i.sub}</div>
+      <div style="font-size:11px;color:#7c3aed;font-weight:600">Source: ${i.link ? `<a href="${i.link}" target="_blank" style="color:#7c3aed">${i.source}</a>` : i.source}</div>
+    </div>`).join('');
+  document.getElementById('stat-modal-title').textContent = title;
+  document.getElementById('stat-modal-title').style.borderLeft = `4px solid ${accent}`;
+  document.getElementById('stat-modal-count').textContent = items.length + ' item' + (items.length !== 1 ? 's' : '');
+  document.getElementById('stat-modal-body').innerHTML = rows || '<p style="color:#9ca3af;padding:20px 0;text-align:center">No items found.</p>';
+  document.getElementById('stat-modal-overlay').style.display = 'flex';
+}
+function closeStatModal() {
+  document.getElementById('stat-modal-overlay').style.display = 'none';
+}
+
+function renderDashboard() {
+  const totalNews = NEWS.length;
+  const launches = NEWS.filter(n=>n.category==='Product Launch').length;
+  const acquisitions = NEWS.filter(n=>n.category==='Acquisition').length;
+  const reports = NEWS.filter(n=>n.category==='Analyst Report').length;
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat-card stat-blue" onclick="openStatModal('all')" style="cursor:pointer" title="Click to see all updates">
+      <div class="stat-num">${totalNews}</div><div class="stat-label">Total Updates Tracked</div>
+      <div style="font-size:11px;opacity:.7;margin-top:6px">Click to view details →</div>
+    </div>
+    <div class="stat-card stat-purple" onclick="openStatModal('launches')" style="cursor:pointer" title="Click to see product launches">
+      <div class="stat-num">${launches}</div><div class="stat-label">Product Launches</div>
+      <div style="font-size:11px;opacity:.7;margin-top:6px">Click to view details →</div>
+    </div>
+    <div class="stat-card stat-green" onclick="openStatModal('acquisitions')" style="cursor:pointer" title="Click to see acquisitions">
+      <div class="stat-num">${acquisitions}</div><div class="stat-label">Acquisitions</div>
+      <div style="font-size:11px;opacity:.7;margin-top:6px">Click to view details →</div>
+    </div>
+    <div class="stat-card stat-orange" onclick="openStatModal('reports')" style="cursor:pointer" title="Click to see analyst reports">
+      <div class="stat-num">${reports}</div><div class="stat-label">Analyst Reports</div>
+      <div style="font-size:11px;opacity:.7;margin-top:6px">Click to view details →</div>
+    </div>`;
+  document.getElementById('dash-insights').innerHTML = `
+    <div class="card card-p">
+      <h3 class="sec">Key Insights</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:#eff6ff;border-left:4px solid #3b82f6;padding:12px 14px;border-radius:0 8px 8px 0"><strong>Most Active:</strong> Datadog leads with the most product updates and highest revenue growth (+27% YoY)</div>
+        <div style="background:#faf5ff;border-left:4px solid #8b5cf6;padding:12px 14px;border-radius:0 8px 8px 0"><strong>AI Battleground:</strong> All four competitors are investing in AI/LLM observability — Dynatrace Davis AI currently leads</div>
+        <div style="background:#f0fdf4;border-left:4px solid #10b981;padding:12px 14px;border-radius:0 8px 8px 0"><strong>Pricing Disruption:</strong> New Relic's usage-based model continues to challenge per-host pricing incumbents</div>
+        <div style="background:#fff7ed;border-left:4px solid #f59e0b;padding:12px 14px;border-radius:0 8px 8px 0"><strong>Watch: Cisco/Splunk:</strong> Post-acquisition uncertainty creates displacement opportunity for all competitors</div>
+      </div>
+    </div>
+    <div class="card card-p">
+      <h3 class="sec">Revenue at a Glance</h3>
+      ${COMPETITORS.map(c => {
+        const pct = Math.round((parseFloat(c.revenue[0].amount.replace(/[^0-9.]/g,'')) / 2.3) * 100);
+        return `<div style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:13px;font-weight:600">${c.logo} ${c.name}</span>
+            <span style="font-size:13px;color:#6b7280">${c.revenue[0].amount} <span style="color:#16a34a">${c.revenue[0].growth}</span></span>
+          </div>
+          <div style="background:#f3f4f6;border-radius:4px;height:8px">
+            <div style="background:linear-gradient(90deg,#3b82f6,#8b5cf6);height:8px;border-radius:4px;width:${Math.min(pct,100)}%"></div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+// ── PAGE NAV ───────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const nb = document.getElementById('nav-' + name);
+  if (nb) nb.classList.add('active');
+  if (name==='news') renderNews();
+  if (name==='comparison') renderComparison();
+  if (name==='dashboard') renderDashboard();
+  if (name==='competitors') renderCompetitorList();
+  window.scrollTo(0,0);
+}
+
+// ── INIT ───────────────────────────────────────────────
+renderHome();
+</script>
+
+</body>
+</html>
