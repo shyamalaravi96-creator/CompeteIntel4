@@ -1,0 +1,17 @@
+{
+  "name": "compete-intel4",
+  "version": "1.0.0",
+  "description": "Competitive Intelligence Hub",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'No build step required for static HTML'",
+    "test": "echo 'No tests configured'"
+  },
+  "keywords": ["competitive-intelligence", "analytics"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.3.1"
+  }
+}
